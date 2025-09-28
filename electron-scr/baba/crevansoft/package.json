@@ -1,0 +1,65 @@
+{
+  "name": "crevansoft",
+  "version": "1.0.0",
+  "displayName": "crevansoft",
+  "description": "crevansoft",
+  "main": "dist/main.js",
+  "scripts": {
+    "startbuild": "",
+    "copyhtml": "copyfiles -u 1 -e \"./src/**/*.ts\" -a \"./src/renders/**\" \"./dist/\"",
+    "postinstall": "electron-builder install-app-deps",
+    "build": "tsc",
+    "build:watch": "tsc -w",
+    "app:serve": "npm-run-all -p angular:serve build:watch electron:serve",
+    "angular:serve": "cd crevan && ng serve",
+    "electron:serve": "electron ./dist/main.js --serve",
+    "start": "npm run build && electron ./dist/main.js",
+    "deploy": "npm run remove && cd crevan && npm run build && cd.. && npm run build && electron-builder",
+    "remove": "rimraf -rf ./dist && rimraf -rf ./build",
+    "electron": "electron"
+  },
+  "author": "Suraj Kushvaha",
+  "license": "ISC",
+  "devDependencies": {
+    "7zip-bin": "^5.2.0",
+    "copyfiles": "^2.4.1",
+    "electron": "35.0.0",
+    "electron-builder": "26.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@primeng/themes": "^19.1.2",
+    "electron-reloader": "^1.2.3",
+    "npm-run-all": "^4.1.5",
+    "primeng": "^19.1.2",
+    "ps-list": "^8.1.1",
+    "rimraf": "^6.0.1",
+    "sqlite3": "^5.1.7",
+    "tasklist": "^5.0.0"
+  },
+  "build": {
+    "generateUpdatesFilesForAllChannels": true,
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "build"
+    },
+    "win": {
+      "icon": "assets/images/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        "zip"
+      ]
+    }
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}

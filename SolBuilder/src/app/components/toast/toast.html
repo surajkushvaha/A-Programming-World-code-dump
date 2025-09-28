@@ -1,0 +1,10 @@
+<div class="toast" ngClass="toast-{{ data.type }}"
+     [@fadeAnimation]="{value: animationState(), params:
+        { fadeIn: toastConfiguration!.animation!.fadeIn, fadeOut: toastConfiguration!.animation!.fadeOut }}"
+     (@fadeAnimation.done)="onFadeFinished($event)">
+  <mat-icon>{{ iconType }}</mat-icon>
+  <div>{{ data.text }}</div>
+  <button (click)="close()">
+    <mat-icon >close</mat-icon>
+  </button>
+</div>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game: Snake Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-flow: column;
+            width: 100%;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-flow: column;
+            width: fit-content;
+        }
+
+        #scoreBoard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        #scoreBoard input {
+            width: 40px;
+            border: none;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="container">
+            <h1>Welcome to the Snake Game</h1>
+            <p>Use the <kbd>Arrow Keys</kbd> to move the snake and eat the food! </p>
+            <p>Use the <kbd>Space</kbd> to start game.</p>
+            <div id="scoreBoard">
+                <div>
+                    <label for="score">Score</label>
+                    <input type="text" name="score" id="score" value="0" readonly>
+                </div>
+                <div>
+                    <label for="highscore">Highscore</label>
+                    <input type="text" name="highscore" id="highscore" value="0" readonly>
+                </div>
+            </div>
+            <div id="gamediv"></div>
+        </div>
+    </main>
+    <script src="./index.js"></script>
+</body>
+
+</html>

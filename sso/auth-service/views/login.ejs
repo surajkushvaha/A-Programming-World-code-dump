@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" nonce="<%= nonce %>"></script>
+</head>
+
+<body>
+  <noscript>
+    <div class="alert alert-warning">
+      <strong>Warning!</strong> This application requires JavaScript to function properly. Please enable JavaScript in your browser settings.
+    </div>
+  </noscript>
+  <main>
+
+    <h1>Login</h1>
+    <p>Welcome back! Please log in to continue.</p>
+    <% if (flash && flash.message) { %>
+    <div class="flash"><%= flash.message %></div>
+    <% } %>
+  
+    <form action="/api/auth/login" method="post" class="flex flex-col border p-4 w-[400px] gap-2">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="step-1">
+        <label for="email">Email</label>
+        <input type="email" name="email" placeholder="Email" id="email" required autocomplete="email" class="border">
+      </div>
+      <div class="step-2 hidden">
+        <label for="password">Password</label>
+        <input type="password" name="password" placeholder="Password" id="password" autocomplete="current-password" required  class="border">
+      </div>
+      <button type="button" class="bg-blue-500 text-white p-2 rounded w-[100px]" id="validateBtn">Next</button>
+      <div class="flex items-center justify-center my-2"><span class="w-[35%] h-[1px] bg-gray-300"></span><span class="w-auto">OR</span><span class="w-[35%] h-[1px] bg-gray-300"></span></div>
+      <a href="/api/auth/google/callback" class="rounded-[100%] bg-white text-blue-500 p-2 shadow w-[30px] h-[30px] flex items-center justify-center font-bold">G</a>
+    </form>
+    <p>Don't have an account? <a href="/register" class="underline">Register here</a>.</p>
+    <p>Forgot your password? <a href="/forgot-password" class="underline">Reset it here</a>.</p>
+  </main>
+
+  <script nonce="<%= nonce %>">
+    document.addEventListener('DOMContentLoaded', onLoad);
+    +6
+    function onLoad(){
+      bindEvents();
+    }
+    function bindEvents() {
+      const validateBtn =  document.getElementById('validateBtn');
+      const emailField = document.getElementById('email');
+      emailField.addEventListener('blur', checkEmailValidation);
+      validateBtn.addEventListener('click', proceedNextStep);
+    }
+    function checkEmailValidation() {
+      
+    }
+    
+  </script>
+</body>
+
+</html>

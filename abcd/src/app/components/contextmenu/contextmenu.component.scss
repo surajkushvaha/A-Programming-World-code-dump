@@ -1,0 +1,99 @@
+.context-menu {
+    list-style: none;
+    position: absolute;
+    z-index: 1000;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    background: #fff;
+    margin-left: 4px;
+    min-width: 200px;
+    padding: 0.25rem 0;
+
+    li {
+        position: relative;
+        padding: 0.4rem 1rem;
+        cursor: pointer;
+        white-space: nowrap;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+
+        &.disabled {
+            color: #aaa;
+            cursor: default;
+        }
+
+        &.divider {
+            border-bottom: 1px solid #eee;
+            margin: 0.3rem 0;
+            pointer-events: none;
+            padding: 0; // Remove padding for divider
+            height: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            position: relative;
+            justify-content: space-between;
+
+            span {
+                pointer-events: none;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        .icon {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+
+            &.right {
+                margin-left: 1rem;
+            }
+        }
+
+        &:hover:not(.disabled):not(.divider),
+        &:has(a:focus-visible) {
+            a {
+                outline: none;
+            }
+
+            background-color: #eee;
+            position: relative;
+
+            >ul.context-menu {
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 95%;
+            }
+        }
+
+        // Submenu arrow icon
+        .iconoir-chevron-right {
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            color: #666;
+            user-select: none;
+        }
+
+        ul.context-menu {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            display: none;
+        }
+
+        &:hover>ul.context-menu,
+        &:focus-within>ul.context-menu {
+            display: block;
+        }
+    }
+
+}

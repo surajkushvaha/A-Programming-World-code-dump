@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Capture X Pro</title>
+    <script src="../dist/bundle.browser.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        fieldset {
+            margin: 1em 0;
+        }
+
+        label {
+            display: block;
+            margin: 0.5em 0 0.2em;
+        }
+
+        input[type="number"],
+        input[type="color"],
+        input[type="checkbox"] {
+            width: 100%;
+            max-width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Motion Capture X Pro</h1>
+    <div id="controls"></div>
+
+    <script>
+        const createScene = new MotionCaptureXPro.MotionCaptureXPro('/assets/fbx Clean.fbx', {
+            width: 800,
+            height: 600,
+        });
+
+        document.body.appendChild(createScene.renderer.domElement);
+
+        const configFields = {
+            Camera: {
+                fov: 75,
+                aspect: 1.77,
+                near: 0.1,
+                far: 1000,
+                zoom: 1,
+                upX: 0,
+                upY: 1,
+                upZ: 0,
+                posX: 0,
+                posY: 0,
+                posZ: 5,
+                rotX: 0,
+                rotY: 0,
+                rotZ: 0,
+            },
+            Light: {
+                color: '#ffffff',
+                intensity: 1,
+                posX: 5,
+                posY: 5,
+                posZ: 5,
+                castShadow: true
+            },
+            Model: {
+                posX: 0,
+                posY: 0,
+                posZ: 0,
+                rotX: 0,
+                rotY: 0,
+                rotZ: 0,
+                scaleX: 1,
+                scaleY: 1,
+                scaleZ: 1,
+                visible: true
+            },
+            Scene: {
+                backgroundColor: '#000000',
+                fogEnabled: false,
+                fogColor: '#ffffff',
+                fogNear: 1,
+                fogFar: 100
+            }
+        };
+
+        const controlsContainer = document.getElementById('controls');
+
+        for (const section in configFields) {
+            const fieldset = document.createElement('fieldset');
+            const legend = document.createElement('legend');
+            legend.textContent = section;
+            fieldset.appendChild(legend);
+
+            for (const key in configFields[section]) {
+                const value = configFields[section][key];
+                const label = document.createElement('label');
+                label.textContent = key;
+                const input = document.createElement('input');
+
+                input.name = key;
+                input.value = value;
+
+                if (typeof value === 'boolean') {
+                    input.type = 'checkbox';
+                    input.checked = value;
+                } else if (typeof value === 'number') {
+                    input.type = 'number';
+                    input.step = 'any';
+                } else if (typeof value === 'string' && value.startsWith('#')) {
+                    input.type = 'color';
+                }
+
+                input.addEventListener('input', handleInputUpdate);
+                fieldset.appendChild(label);
+                fieldset.appendChild(input);
+            }
+
+            controlsContainer.appendChild(fieldset);
+        }
+
+        function handleInputUpdate(e) {
+            const name = e.target.name;
+            const value = e.target.type === 'checkbox' ? e.target.checked : parseFloat(e.target.value);
+            const s = configFields;
+
+            if (name in s.Camera) {
+                s.Camera[name] = value;
+                createScene.updateCamera(
+                    s.Camera.fov,
+                    s.Camera.aspect,
+                    s.Camera.near,
+                    s.Camera.far,
+                    { x: s.Camera.posX, y: s.Camera.posY, z: s.Camera.posZ },
+                    { x: s.Camera.rotX * Math.PI / 180, y: s.Camera.rotY * Math.PI / 180, z: s.Camera.rotZ * Math.PI / 180 }
+                );
+                createScene.camera.zoom = s.Camera.zoom;
+                createScene.camera.up.set(s.Camera.upX, s.Camera.upY, s.Camera.upZ);
+                createScene.camera.updateProjectionMatrix();
+            }
+
+            if (name in s.Light) {
+                s.Light[name] = value;
+                createScene.updateLight(
+                    s.Light.color,
+                    s.Light.intensity,
+                    { x: s.Light.posX, y: s.Light.posY, z: s.Light.posZ }
+                );
+                createScene.light.castShadow = s.Light.castShadow;
+            }
+
+            if (name in s.Model && createScene.model) {
+                s.Model[name] = value;
+                const model = createScene.model;
+                model.visible = s.Model.visible;
+                model.position.set(s.Model.posX, s.Model.posY, s.Model.posZ);
+                model.rotation.set(
+                    s.Model.rotX * Math.PI / 180,
+                    s.Model.rotY * Math.PI / 180,
+                    s.Model.rotZ * Math.PI / 180
+                );
+                model.scale.set(s.Model.scaleX, s.Model.scaleY, s.Model.scaleZ);
+            }
+
+            if (name in s.Scene) {
+                s.Scene[name] = value;
+                createScene.scene.background = new THREE.Color(s.Scene.backgroundColor);
+                if (s.Scene.fogEnabled) {
+                    createScene.scene.fog = new THREE.Fog(s.Scene.fogColor, s.Scene.fogNear, s.Scene.fogFar);
+                } else {
+                    createScene.scene.fog = null;
+                }
+                createScene.scene.updateMatrix();
+                createScene.scene.updateMatrixWorld(true);
+            }
+        }
+
+        window.addEventListener('modelLoaded', () => {
+            createScene.startAnimate();
+        });
+    </script>
+</body>
+
+</html>

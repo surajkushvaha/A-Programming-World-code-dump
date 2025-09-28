@@ -1,0 +1,31 @@
+<footer class="app-footer" role="contentinfo">
+    <div class="footer-content">
+        <span class="name">{{ appInfo().name }}</span>
+        <span class="divider" aria-hidden="true">•</span>
+        <span class="tagline">Your Personal Solution Builder</span>
+        <span class="divider" aria-hidden="true">•</span>
+        <span class="version">v{{ appInfo().version }}</span>
+        <span class="divider" aria-hidden="true">•</span>
+        <span class="author">
+            Made with <span class="heart" aria-label="love">❤️</span> by
+            <a
+                href="https://github.com/surajkushvaha"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="author-link">
+                {{ appInfo().author }}
+            </a>
+        </span>
+        <span class="divider" aria-hidden="true">•</span>
+        <span class="powered">{{ appInfo().poweredBy }}</span>
+        <span class="divider" aria-hidden="true">•</span>
+        <a
+            href="https://github.com/surajkushvaha/solbuilder"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="github"
+            (click)="openGitHub()">
+            GitHub
+        </a>
+    </div>
+</footer>

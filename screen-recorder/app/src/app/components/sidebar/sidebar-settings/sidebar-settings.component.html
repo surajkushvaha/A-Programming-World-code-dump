@@ -1,0 +1,24 @@
+<div class="sidebar-settings">
+    <div *ngFor="let device of deviceList">
+        <div class="title">{{ device.type }}</div>
+        <div class="settings-list">
+            <div class="title" [ngClass]="device.status.status">
+                Permission Status: {{ device.status.msg }}
+            </div>
+            <select *ngIf="device.list.length" class="dropdown" [name]="device.type.toLowerCase()"
+                [id]="device.type.toLowerCase()" (change)="selectDevices(device.type.toLowerCase(), $event.target)">
+                <option *ngFor="let item of device.list" [value]="item.deviceId"
+                    [selected]="isSelected(device.type.toLowerCase(), item.deviceId)">
+                    {{ item.label }}
+                </option>
+            </select>
+            <div class="preview-box">
+                <video
+                    *ngIf="videoStream && device.type.toLowerCase() === 'camera' && device.status.status === 'success'"
+                    [srcObject]="videoStream" autoplay muted></video>
+                <canvas
+                    *ngIf="audioStream && device.type.toLowerCase() === 'audio' && device.status.status === 'success'"></canvas>
+            </div>
+        </div>
+    </div>
+</div>

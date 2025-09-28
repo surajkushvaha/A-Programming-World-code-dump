@@ -1,0 +1,47 @@
+<section class="context-menu-container">
+    <ng-container *ngTemplateOutlet="dropdownMenu; context: {
+        items: menuItems,
+        level: 0,
+        maxItems: maxItems,
+        maxLevel: maxLevel
+      }">
+    </ng-container>
+
+    <ng-template #dropdownMenu let-items="items" let-level="level" let-maxItems="maxItems" let-maxLevel="maxLevel">
+        <ul class="context-menu layer-{{ level }}">
+            @for (item of items.slice(0, maxItems); track item.label) {
+            <li [class.disabled]="item.disabled" [class.divider]="item.divider" #submenuTrigger>
+                @if (!item.divider) {
+                <a tabindex="0" (click)="!item.disabled && item.onClick?.()" 
+                    (mouseenter)="handleSubmenuPosition($event)" appHandleupdownkey (mouseleave)="handleSubmenuPosition($event)"
+                    (focus)="handleSubmenuPosition($event)" (focusout)="handleSubmenuPosition($event)"
+                    (keydown)="handleKeydown($event, item)">
+                    <span>
+                        @if (item.icon) {
+                        <i class="{{ item.icon }} icon"></i>
+                        } @else {
+                        <i class="iconoir-accessibility transparent icon"></i>
+                        }
+                        <span>{{ item.label }}</span>
+                    </span>
+
+                    @if (item.subItems?.length) {
+                    <span class="iconoir-nav-arrow-right icon right"></span>
+                    } @else {
+                    <span class="iconoir-accessibility transparent icon right"></span>
+                    }
+                </a>
+                }
+
+                @if (item.subItems?.length && level < maxLevel) { <ng-container *ngTemplateOutlet="dropdownMenu; context: {
+                items: item.subItems,
+                level: level + 1,
+                maxItems: maxItems,
+                maxLevel: maxLevel
+              }"></ng-container>
+                    }
+            </li>
+            }
+        </ul>
+    </ng-template>
+</section>

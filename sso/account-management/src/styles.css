@@ -1,0 +1,11 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+body {
+  @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+  @apply transition-colors duration-300 ease-in-out;
+  @apply font-sans;
+  width: 100dvw;
+  height: 100dvh;
+}

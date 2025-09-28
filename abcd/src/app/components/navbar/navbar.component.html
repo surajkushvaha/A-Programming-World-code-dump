@@ -1,0 +1,27 @@
+<section class="navbar-container">
+    <nav class="navbar">
+        <h1 class="logo"><img src="assets/images/logo.png" alt="Logo"></h1>
+
+        <ul class="nav-list">
+            <li class="nav-item" *ngFor="let item of menuItems">
+                <a [routerLink]="item.route" appHandleupdownkey routerLinkActive="active"
+                    [ngClass]="{'active': item.route === currentUrl}" [attr.aria-current]=""
+                    [attr.aria-label]="item.name">
+                    <i class="{{item.icon}}"></i>
+                    <span class="nav-text">{{ item.name }}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <button class="userProfile iconoir-user-circle" [attr.aria-label]="'User Profile'"
+                    [appOverlay]="dropdownMenu" [mode]="'dropdown'"
+                    [data]="{ items: ['Profile', 'Settings', 'Logout'] }">
+                </button>
+                <ng-template #dropdownMenu let-items="items">
+                    <ul class="profile-dropdown">
+                        <li *ngFor="let item of items" tabindex="0">{{ item }}</li>
+                    </ul>
+                </ng-template>
+            </li>
+        </ul>
+    </nav>
+</section>

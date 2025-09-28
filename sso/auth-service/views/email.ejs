@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login: Email</title>
+</head>
+
+<body>
+  <% if (flash && flash.message) { %>
+  <div class="alert alert-<%= flash.type %>">
+    <%= flash.message %>
+  </div>
+  <% } %>
+  <form method="post" action="/auth/login/email">
+    <label for="emailid">Email :</label>
+    <input type="email" name="email" id="emailid" placeholder="Enter Your Email" autocomplete="email" accesskey="I">
+
+    <button type="submit">Next</button>
+    <a href="/create-account" id="sbtn">Create an account</a>
+  </form>
+  <script nonce="<%= nonce %>">
+  </script>
+</body>
+
+</html>

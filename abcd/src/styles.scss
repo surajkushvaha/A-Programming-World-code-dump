@@ -1,0 +1,75 @@
+// Body and item interactions
+@use './styles/overlay.scss';
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+:root {
+    --nav-width: 56px;
+    --font-bold: 700;
+
+    --first-color: #12192C;
+    --second-color: #F5A623;
+    --white-color: #EDEDED;
+
+    --body-font: 'Quicksand', sans-serif;
+    --small-font-size: .875rem;
+
+    --z-back: -10;
+    --z-normal: 1;
+    --z-tooltip: 10;
+    --z-fixed: 100;
+    --z-modal: 1000;
+    font-family: var(--body-font);
+}
+
+
+
+@media screen and (min-width: 768px) {
+    :root{ --small-font-size: .938rem; }
+}
+
+*, *::before, *::after { 
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+  cursor: default;
+}
+
+/* Add to your global styles.css or component CSS */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
+
+svg {
+    width: 24px;
+    height: 24px;
+}
+
+.none,.hide {
+    display: none;
+}
+
+.show {
+    display: block;
+}
+.show-flex {
+    display: flex;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.transparent {
+    background-color: transparent;
+    color: transparent;
+}

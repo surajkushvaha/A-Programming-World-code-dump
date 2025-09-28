@@ -1,0 +1,14 @@
+<aside id="default-sidebar" aria-label="Sidebar">
+    <div class="sidebar-wrapper">
+        <ul class="sidebar-listing">
+            @for (item of data; track $index) {
+            <li>
+                <a [routerLink]="item.link" class="sidebar-listing-items">
+                    <app-icon [src]="item.icon" [className]="item.class"></app-icon>
+                    <span>{{item.title}}</span>
+                </a>
+            </li>
+            }
+        </ul>
+    </div>
+</aside>

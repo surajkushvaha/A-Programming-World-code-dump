@@ -1,0 +1,11 @@
+<section class="sidebar-container">
+        <div class="sidebar-menulist">
+            @for (item of menuList; track $index) {
+                <button class="btn" [class]="{'active': item.isActive}" (click)="onMenuClick(item)"><i class="fas icons" [class]="item.icon"></i></button>
+            }
+        </div>
+        <div class="sidebar-content" [style]="{'width': isSidebarOpen ? '340px' : '0px','padding': isSidebarOpen ? '1rem' : '1rem 0px'}">
+            <h1 class="title">{{getTitle()}}</h1>
+            <ng-container #dynamicComponentContainer></ng-container>
+        </div>
+</section>

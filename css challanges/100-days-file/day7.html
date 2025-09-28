@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.5s linear;
+            animation-delay: 0s;
+        }
+
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 2px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: -webkit-linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            background: linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .main {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+        }
+
+        .panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background-color: aliceblue;
+            color: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            height: 60px;
+            width: 100%;
+            background-color: #43389F;
+        }
+
+        .header-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+
+        svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .header-text {
+            flex: 2;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .content {
+            position: relative;
+        }
+
+        .line {
+            position: absolute;
+            top: 0;
+            left: 25px;
+            width: 4px;
+            height: 250px;
+            background-color: gray;
+            z-index: 2;
+        }
+
+        .notification {
+            position: relative;
+            width: 100%;
+            /* height: 50px; */
+            padding: 15px 20px 0px 40px;
+            background-color: white;
+            color: gray;
+            /* transform: translate(0px, 50px); */
+            animation: notification 0.5s ease-in-out;
+        }
+
+        .notification:hover {
+            color: #43389F;
+            cursor: pointer;
+        }
+
+        .circle {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            z-index: 3;
+            background-color: white;
+        }
+
+        .circle::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            border: #43389F 2px solid;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: white;
+        }
+
+        .timestamp {
+            font-size: small;
+            font-weight: 500;
+        }
+
+        .message {
+            font-size: medium;
+            font-weight: 600;
+        }
+        svg:hover{
+            cursor: pointer;
+        }
+        .main.active .panel{
+            transform: translate(150px,0);
+        }
+
+        .menu {
+            position: absolute;
+            background-color: #43389F;
+            width: 180px;
+            height: 270px;
+            top: 20px;
+            padding: 10px 0;
+            border-radius: 10px
+        }
+        .list{
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            text-align: center;
+        }
+        .list div{
+            text-transform: capitalize;
+            color: aliceblue;
+            padding: .9em;
+        }
+        .list div:hover{
+            background-color: #282061;
+            cursor: pointer;
+        }
+        .input-box{
+            position: absolute;
+            top: auto ;
+            right: 50px ;
+        }
+        input[type="text"]{
+            width: 0px;
+            height: 30px;
+            border: none;
+            outline: none;
+            opacity: 0;
+            border-radius: 15px;
+            padding: 10px;
+            font-size: 16px;
+            transition: all 0.5s;
+            
+        }
+        input[type="text"].active{
+            width: 200px;
+            opacity: 1;
+        }
+        @keyframes notification {
+            0%{
+                transform: translate(0px, 50px);
+                opacity: 0;
+            }
+            100%{
+                transform: translate(0px, 9px);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="center">
+            <div class="main">
+                <div class="menu">
+                    <div class="list">
+                        <div class="dashboard">dashboard</div>
+                        <div class="dashboard">dashboard</div>
+                        <div class="dashboard">dashboard</div>
+                        <div class="dashboard">dashboard</div>
+                        <div class="dashboard">dashboard</div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="header">
+                        <div class="header-icon">
+                            <svg class="menu-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="7" width="10" height="2" fill="white" rx="2" ry="2"></rect>
+                                <rect x="5" y="12" width="15" height="2" fill="white" rx="2" ry="2"></rect>
+                                <circle cx="18" cy="8" r="2" fill="white"></circle>
+                            </svg>
+                        </div>
+                        <div class="header-text">Notification</div>
+                        <div class="header-icon">
+                            <svg class="search" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="5" cy="10" r="4" fill="none" stroke="white" stroke-width="2"></circle>
+                                <line x1="8" y1="13" x2="12" y2="17" stroke="white" stroke-width="2"></line>
+                            </svg>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" placeholder="search">
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="line"></div>
+                        <div class="notifications">
+                            <div class="notification">
+                                <div class="circle"></div>
+                                <div class="timestamp">9:24 AM</div>
+                                <div class="message"><strong>John Walker</strong> posted a photo on your wall.</div>
+                            </div>
+                            <div class="notification">
+                                <div class="circle"></div>
+                                <div class="timestamp">9:24 AM</div>
+                                <div class="message"><strong>Alice Parker</strong> commented your last post.</div>
+                            </div>
+                            <div class="notification">
+                                <div class="circle"></div>
+                                <div class="timestamp">9:24 AM</div>
+                                <div class="message"><strong>Luke Wayne</strong> added you as a friend.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelector('.menu-icon').addEventListener('click', () => {
+            document.querySelector('.main').classList.toggle('active')
+        })
+        document.querySelector('.search').addEventListener('click', () => {
+            document.querySelector('.input-box input').classList.toggle('active')
+        })
+    </script>
+</body>
+
+</html>

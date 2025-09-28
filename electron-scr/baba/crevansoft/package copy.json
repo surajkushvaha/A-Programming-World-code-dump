@@ -1,0 +1,70 @@
+{
+  "name": "crevansoft",
+  "version": "1.0.0",
+  "displayName": "crevansoft",
+  "description": "crevansoft",
+  "main": "dist/src/main.js",
+  "scripts": {
+    "copyhtml": "copyfiles -u 1 -e \"./src/**/*.ts\" -a \"./src/renders/**\" \"./dist/\"",
+    "postinstall": "electron-builder install-app-deps",
+    "build": "tsc",
+    "start": "rimraf -rf ./dist && npm run build && npm run copyhtml && electron ./dist/main.js",
+    "deploy": "rimraf -rf ./dist && rimraf -rf ./build && npm run build && npm run copyhtml && electron-builder -m"
+  },
+  "author": "Dênis Mendes",
+  "license": "ISC",
+  "devDependencies": {
+    "7zip-bin": "^5.2.0",
+    "copyfiles": "^2.4.1",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "ps-list": "^8.1.1",
+    "rimraf": "^6.0.1",
+    "sqlite3": "^5.1.7",
+    "tasklist": "^5.0.0"
+  },
+  "build": {
+    "generateUpdatesFilesForAllChannels": true,
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "build"
+    },
+    "win": {
+      "icon": "assets/images/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        "zip"
+      ]
+    },
+    "mac": {
+      "icon": "assets/images/icon.icns",
+      "target": [
+        "zip",
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "zip"
+      ],
+      "category": "Utility",
+      "icon": "assets/images/linux-icon.png"
+    }
+  }
+}

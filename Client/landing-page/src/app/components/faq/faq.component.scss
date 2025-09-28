@@ -1,0 +1,50 @@
+
+summary {
+    text-transform: capitalize;
+	header > svg {
+		transform: scale(1) rotate(0deg);
+		transition: 0.5s;
+	}
+}
+
+details summary::-webkit-details-marker {
+	display: none;
+}
+
+details[open] {
+	transition: 0.5s;
+	transform-origin: center center;
+	transform-box: fill-box;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	summary {
+		.mat-icon {
+			transform: scale(1) rotate(180deg);
+			transition: 0.5s;
+		}
+
+		&::marker {
+			display: none;
+		}
+
+		&:focus {
+			outline: none;
+		}
+	}
+}
+
+details[open] summary ~ * {
+	animation: sweep 0.5s ease-in-out ;
+}
+
+// better for performance reasons
+@keyframes sweep {
+	0% {
+		opacity: 0;
+		transform: translateX(-2.5rem);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}

@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="form-container">
+    <div class="form-header">
+      <a class="logo" routerLink="/">
+        <img class="logo"
+          src="https://store-images.s-microsoft.com/image/apps.28471.14139628370441750.28b315c6-e587-4ac5-8b42-4388ed4a2f09.d5ba0d3b-63ca-4d9d-ba00-47fcfa6b02e1"
+          alt="" />
+      </a>
+      <h1 class="form-title">Log in To Continue</h1>
+    </div>
+    <div class="form-main">
+      <form class="form" [formGroup]="signInForm" (ngSubmit)="signIn()">
+        <div class="form-row">
+          <label class="form-label" for="usernameOrEmail">Username or Email Address</label>
+          <input class="form-input" id="usernameOrEmail" formControlName="usernameOrEmail" type="text">
+          <div class="form-error"
+            *ngIf="signInForm.get('usernameOrEmail')?.invalid && signInForm.get('usernameOrEmail')?.touched">
+            <small *ngIf="signInForm.get('usernameOrEmail')?.errors?.['required']">Username or Email is
+              required.</small>
+            <small *ngIf="signInForm.get('usernameOrEmail')?.errors?.['pattern']">Invalid Username or Email
+              format.</small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" id="password" formControlName="password" type="password">
+          <div class="form-error" *ngIf="signInForm.get('password')?.invalid && signInForm.get('password')?.touched">
+            <small *ngIf="signInForm.get('password')?.errors?.['required']">Password is required.</small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <button class="form-button" type="submit" [disabled]="signInForm.invalid">Sign In</button>
+        </div>
+      </form>
+    </div>
+    <div class="form-footer">
+      <span>Dont have a account? <a routerLink="/signup"> Sign up</a></span>
+      <span>Forgot Password? <a routerLink="/forgot-password"> Click here</a></span>
+    </div>
+  </div>
+</div>

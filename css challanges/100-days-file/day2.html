@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 2px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            /* background: -webkit-linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%); */
+            background: #3FAF82;
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .humberger {
+            position: relative;
+            width: 80px;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transform: rotate(0);
+        }
+        .humberger div{
+            position: absolute;
+            width: 72px;
+            border: 3.5px solid white;
+            border-radius: 5px;
+            transition:  all 0.3s;
+        }
+        .humberger div:nth-child(1){
+            top: 0;
+        }
+        .humberger div:nth-child(2){
+            top: 19px;
+        }
+        .humberger div:nth-child(3){
+            top: 39px;
+        }
+        .humberger.active div{
+            transform-origin: center;
+            top: 19px;
+        }
+        .humberger.active div:nth-child(1){
+            transform: rotate(45deg);
+        }
+        .humberger.active div:nth-child(2){
+            width: 0;
+            margin: auto 32px;
+        }
+        .humberger.active div:nth-child(3){
+            transform: rotate(-45deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="center">
+            <div class="humberger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelector('.humberger').addEventListener('click', () => {
+            document.querySelector('.humberger').classList.toggle('active')
+        })
+    </script>
+</body>
+
+</html>

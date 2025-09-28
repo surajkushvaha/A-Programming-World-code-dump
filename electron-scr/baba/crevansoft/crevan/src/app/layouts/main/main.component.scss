@@ -1,0 +1,27 @@
+.main-view {
+    display: flex;
+    .main-view-container {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        max-height: 100vh;
+        overflow-y: scroll;
+    }
+}
+::-webkit-scrollbar {
+    width: 8px;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    width: 8px;
+    background-color: #f1f1f1;
+
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    width: 8px;
+    background-color: #888;
+}

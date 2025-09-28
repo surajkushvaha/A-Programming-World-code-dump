@@ -1,0 +1,88 @@
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    padding: 1rem;
+    box-shadow: var(--box-shadow-light);
+}
+.btn{
+    padding: 0;
+}
+.recordingName{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    input{
+        width: 80%;
+        height: 30px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        padding: 0 10px;
+    }
+}
+.btn-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    border-radius: 1rem;
+    background: var(--color-light);
+    button{
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        padding: 0 10px;
+    }
+}
+
+.switch-field {
+	display: flex;
+	overflow: hidden;
+}
+
+.switch-field input {
+	position: absolute !important;
+	clip: rect(0, 0, 0, 0);
+	height: 1px;
+	width: 1px;
+	border: 0;
+	overflow: hidden;
+}
+.switch-field input:disabled + label {
+    color: #ddd;
+}
+.switch-field label {
+	background-color: var(--color-light);
+	color: rgba(0, 0, 0, 0.6);
+	font-size: 14px;
+	line-height: 1;
+	text-align: center;
+	padding: 8px 16px;
+	transition: all 0.1s ease-in-out;
+}
+
+.switch-field label:hover {
+	cursor: pointer;
+}
+
+.switch-field input:checked + label {
+	color: var(--color-primary );
+	box-shadow: none;
+}
+
+.switch-field label:first-of-type {
+	border-radius: 10px 0 0 10px;
+}
+
+.switch-field label:last-of-type {
+	border-radius: 0 10px 10px 0;
+}

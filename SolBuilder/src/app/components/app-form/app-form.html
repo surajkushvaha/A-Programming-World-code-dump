@@ -1,0 +1,59 @@
+<section class="app-form">
+  <form [formGroup]="appForm" (ngSubmit)="submitForm($event)">
+    <div class="form-header">
+
+      <h2 id="app-form-title"><button class="back_btn" title="back"
+          (click)="backBtn()"><mat-icon>arrow_back</mat-icon></button> App Form
+      </h2>
+        <button type="submit" title="save"><mat-icon>done</mat-icon></button>
+    </div>
+    <div class="form-group">
+      <label for="appname">App Name</label>
+      <input id="appname" formControlName="appname" type="text" placeholder="App Name">
+    </div>
+
+    <div class="form-group">
+      <label for="executionPath">Execution Path</label>
+      <input id="executionPath" formControlName="executionPath" type="text" placeholder="Execution Path">
+    </div>
+
+    <div class="form-group">
+      <label for="type">App Type</label>
+      <select id="type" formControlName="type">
+        <option value="" disabled>Please Select App Type</option>
+        <option value="build">Build</option>
+        <option value="serve">Serve</option>
+        <option value="server">Server</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="stringMatchForConfirm">Confirmation String</label>
+      <input id="stringMatchForConfirm" formControlName="stringMatchForConfirm" type="text"
+        placeholder="Confirmation String">
+    </div>
+    @if( formData.action !== 'view' ) {
+      @if (currentPlatform() === 'windows') {
+      <div class="form-group script">
+        <label for="windowScript">Windows Script</label>
+        <div #editorContainer class="editor" id="windowScript"></div>
+      </div>
+      } @else {
+      <div class="form-group script">
+        <label for="linuxScript">Linux Script</label>
+        <div #editorContainer class="editor" id="linuxScript"></div>
+      </div>
+      }
+    } @else {
+      <pre>
+        <code #editorRef class="view-file">
+          {{ currentPlatform() === 'windows'
+            ? appForm.get('windowScript')?.value || ''
+            : appForm.get('linuxScript')?.value || '' }}
+        </code>
+      </pre>
+    }
+
+
+  </form>
+</section>

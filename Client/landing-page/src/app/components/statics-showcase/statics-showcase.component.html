@@ -1,0 +1,18 @@
+<section class="text-gray-600 body-font">
+    <div class="container px-5 py-14 mx-auto">
+        <h1 *ngIf="statics && statics.title" class="sm:text-3xl text-2xl font-medium title-font text-gray-900 mb-4 text-center">{{statics.title}} </h1>
+        <p *ngIf="statics && statics.description" class="text-center leading-relaxed mb-12 xl:w-2/4 lg:w-3/4 mx-auto">{{statics.description}}</p>
+        <div class="flex flex-wrap justify-between -m-4 text-center">
+            @if(statics && statics.cards){
+            @for (item of statics.cards; track $index) {
+            <div class="p-4 ">
+                <mat-icon *ngIf="item.icon" [ngStyle]="{'color': 'var(--primary-color)','width': '50px','height': '50px'}" svgIcon="{{item.icon}}" aria-hidden="false"
+                    [ariaLabel]="item.title"></mat-icon>
+                <h2 *ngIf="item.title" class="title-font font-medium sm:text-2xl text-xl text-gray-900 py-4">{{item.title}}</h2>
+                <p *ngIf="item.description" class="leading-relaxed">{{item.description}}</p>
+            </div>
+            }
+            }
+        </div>
+    </div>
+</section>

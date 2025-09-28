@@ -1,0 +1,13 @@
+<div class="grid gap-4">
+    <div class="w-full h-full">
+        <app-canvas></app-canvas>
+    </div>
+    <div class="btn-group">
+        <button class="btn" (click)="toggleCamera()"><app-icon [src]="isCameraOn ? '/icons/videocam-off.svg' : '/icons/videocam.svg'" className="icons" ></app-icon></button>
+        <button class="btn" (click)="toggleMicrophone()"><app-icon [src]="isMicrophoneOn ? '/icons/mic-off-sharp.svg' : '/icons/mic-sharp.svg'" className="icons" ></app-icon></button>
+        <button class="btn" (click)="toggleStartStopRecording()"><app-icon [src]="isRecording ? '/icons/stop.svg' : '/icons/radio-button-on-sharp.svg'" className="icons"></app-icon></button>
+        @if(isRecording){
+            <button class="btn" (click)="togglePauseResumeRecording()"><app-icon [src]="isPaused ? '/icons/play.svg' : '/icons/pause.svg'" className="icons"></app-icon></button>
+        }
+    </div>
+</div>

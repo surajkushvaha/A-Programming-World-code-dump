@@ -1,0 +1,16 @@
+<div class="sidebar-themes">
+    <div class="title">Select Mode</div>
+    <div class="container">
+        <input id="toggle" type="checkbox" [checked]="isDarkModeOn" (click)="changeMode()" />
+        <label for="toggle">
+            <div id="switch"></div>
+        </label>
+    </div>
+    <div class="title">Select Theme</div>
+    <div class="theme-selection">
+        @for (theme of themesList; track $index) {
+        <button (click)="changeTheme(theme)" class="btn {{theme}}-theme"
+            [ngClass]="{'active': globalService.selectedTheme === theme}"></button>
+        }
+    </div>
+</div>

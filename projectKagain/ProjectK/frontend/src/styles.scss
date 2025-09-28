@@ -1,0 +1,39 @@
+@import "variables";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#toast-container {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  width: fit-content;
+  height: fit-content;
+  z-index: 9999;
+  display: flex;
+  min-width: 300px;
+  .ngx-toastr {
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+  }
+  .toast-error {
+    background-color: $color-red;
+    color: $color-white;
+  }
+  .toast-success {
+    background-color: $color-green;
+    color: $color-white;
+  }
+  .toast-warning {
+    background-color: $color-yellow;
+    color: $color-black;
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+    .video-container{
+      width: 850px;
+      height: 450px;
+      background-color: black;
+    }
+
+    button {
+      border: none;
+      background: none;
+    }
+    .video-viewer {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    #video{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: none;
+    }
+    .video-controls{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-controls .visible-controls-main{
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding:10px;
+      width: 100%;
+      flex: 2 ;
+    }
+    .video-controls .visible-controls-main button {
+      border: none;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.5);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .video-controls .visible-controls-main button .fa-solid{
+      font-size: 2em;
+      color: white;
+      padding: 0;
+    }
+    .progress-container {
+      width: 100%;
+      height: 5px;
+      background: #ddd;
+      cursor: pointer;
+      margin-top: 5px;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #2196F3;
+      width: 0;
+    }
+    .miniplayer{
+      position: fixed;
+      bottom: 4em;
+      right: 4em;
+      width: 400px;
+      height: 200px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div class="video-container">
+      <div class="video-viewer">
+        <video id="video" src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+        <div class="video-controls">
+          <div class="visible-control-header">
+            <button id="info"><i class="fa-solid fa-circle-info"></i></button>
+            <button id="more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <div class="visible-controls-main">
+            <button id="rewindBtn"><i class="fa-solid fa-backward"></i></button>
+            <button class="playPauseBtn"><i class="fa-solid fa-play"></i></button>
+            <button id="fastForwardBtn"><i class="fa-solid fa-forward"></i></button>
+          </div>
+          <div class="visible-controls-bottom">
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="time-display">00:00/00:00</div>
+            <button id="previousBtn">
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+            <button class="playPauseBtn"><i class="fa-solid fa-play"></i></button>
+            <button id="nextBtn">
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+            <button id="muteBtn"><i class="fa-solid fa-volume-xmark"></i></button>
+            <button id="settingsBtn"><i class="fa-solid fa-gear"></i></button>
+            <button id="fullScreenBtn"><i class="fa-solid fa-expand"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let app = document.querySelector('#app');
+    let video = document.querySelector('#video');
+    let playPauseBtn = document.querySelectorAll('.playPauseBtn');
+    let rewindBtn = document.querySelector('#rewindBtn');
+    let fastForwardBtn = document.querySelector('#fastForwardBtn');
+    let muteBtn = document.querySelector('#muteBtn');
+    let fullScreenBtn = document.querySelector('#fullScreenBtn');
+    let progressBar = document.querySelector('.progress-bar');
+    let progressContainer = document.querySelector('.progress-container');
+    video.addEventListener('loadedmetadata',()=>{
+      progressBar.max = video.duration;
+      progressBar.value = video.currentTime;
+      let timeDisplay = document.querySelector('.time-display');
+      timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+    })
+    playPauseBtn.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (video.paused) {
+          video.play();
+          playPauseBtn.forEach((btn) => {   
+            btn.querySelector('.fa-play').classList.add('fa-pause');
+            btn.querySelector('.fa-play').classList.remove('fa-play');
+          })
+        } else {
+          video.pause();
+          playPauseBtn.forEach((btn) => {
+            btn.querySelector('.fa-pause').classList.add('fa-play');
+            btn.querySelector('.fa-pause').classList.remove('fa-pause');
+          })
+        }
+      });
+    });
+    video.addEventListener('timeupdate', () => {
+      progressBar.value = video.currentTime;
+      let timeDisplay = document.querySelector('.time-display');
+      timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+    });
+    function formatTime(time) {
+      let minutes = Math.floor(time / 60);
+      let seconds = Math.floor(time % 60);
+      if (seconds < 10) {
+        seconds = '0' + seconds;
+      }
+      return minutes + ':' + seconds;
+    }
+  </script>
+</body>
+
+</html>

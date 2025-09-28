@@ -1,0 +1,39 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+  text-align: center;
+  a{
+    text-decoration: none;
+    color: inherit;
+    &:hover{
+      text-decoration: underline;
+    }
+  }
+  .footer-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex: 1;
+    p {
+      margin-right: 10px;
+    }
+  }
+  .footer-copyright{
+    text-align: center;
+    flex: 1;
+  }
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    p {
+      margin-right: 10px;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<table>
+    <thead>
+        <tr>
+        <th *ngFor="let header of list.headers">{{ header }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let row of list.data">
+        <td *ngFor="let cell of row">{{ cell }}</td>
+        </tr>
+    </tbody>
+</table>

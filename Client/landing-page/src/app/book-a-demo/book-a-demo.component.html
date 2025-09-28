@@ -1,0 +1,26 @@
+<div>
+    <div
+        class="px-8 grid gap-8 grid-cols-1 md:grid-cols-2 md:px-12 lg:px-16 xl:px-32 py-16  bg-gray-100 text-gray-900 rounded-lg shadow-lg">
+        <div class="flex flex-col justify-start">
+            <div>
+                <h2 class="text-4xl lg:text-5xl font-bold leading-tight">{{bookADemoData.title}}</h2>
+                <div class="text-gray-700 mt-8">
+                    <p [innerHTML]="bookADemoData.description | safeHtml"></p>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <img class="mx-auto" [src]="bookADemoData.IMAGEURL" [alt]="bookADemoData.IMAGEALT">
+            </div>
+        </div>
+        <div class="flex flex-col justify-between">
+            <div
+                class="shadow-md  border-solid border-[2px] border-[var(--low-opacity-primary-color)] rounded-2xl  m-4  p-6  bg-gray-50">
+                <img class="mx-auto  w-40" [src]="bookADemoData.LOGO" [alt]="bookADemoData.LOGOALT">
+                <h2 class="text-xl lg:text-2xl capitalize text-center my-6 font-bold leading-tight">{{bookADemoData.FORMTITLE}}</h2>
+
+                <app-dynamic-form [formConfig]="bookADemoData.FORM"></app-dynamic-form>
+            </div>
+        </div>
+    </div>
+
+</div>

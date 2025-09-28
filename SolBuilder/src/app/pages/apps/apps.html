@@ -1,0 +1,28 @@
+<section id="apps-page" class="apps-page">
+  <h2 id="app-title"><mat-icon>apps</mat-icon> Apps</h2>
+
+  <div class="apps-header">
+    <div>
+      <input class="app-search" type="search" placeholder="Search apps" aria-label="Search apps">
+    </div>
+    <button (click)="actionCreate()" class="create-app-button">
+      <mat-icon>add</mat-icon>
+      Create App
+    </button>
+  </div>
+
+  <app-table [tableConfig]="tableConfig()"></app-table>
+
+  <ng-template #editTemplate let-row>
+    <button (click)="actionEdit(row)">Edit</button>
+  </ng-template>
+  <ng-template #deleteTemplate let-row>
+    <button (click)="actionDelete(row)">Delete</button>
+  </ng-template>
+  <ng-template #viewTemplate let-row>
+    <button (click)="actionView(row)">View</button>
+  </ng-template>
+  <ng-template #selectTemplate let-row>
+    <input type="checkbox" [checked]="row.selected" (change)="actionCheckbox(row)" aria-label="Select row">
+  </ng-template>
+</section>

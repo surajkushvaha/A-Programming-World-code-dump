@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WebAssembly Grayscale Filter</title>
+    <style>
+        #canvas {
+            display: block;
+            margin: auto;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <video id="video" autoplay></video>
+    <canvas id="canvas"></canvas>
+    <script src="image_processor.js"></script>
+    <script>
+        Module.onRuntimeInitialized = () => {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const context = canvas.getContext('2d');
+
+            async function startCamera() {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    video.srcObject = stream;
+                    video.addEventListener('play', function () {
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+                        setInterval(() => {
+                            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                            const frameData = context.getImageData(0, 0, canvas.width, canvas.height);
+                            const data = new Uint8Array(frameData.data.buffer);
+
+                            // Allocate memory and copy data to WebAssembly
+                            const dataPtr = Module._malloc(data.length);
+                            Module.HEAPU8.set(data, dataPtr);
+
+                            // Call WebAssembly function
+                            Module._applyGrayscaleFilter(dataPtr, canvas.width, canvas.height);
+
+                            // Copy processed data back from WebAssembly
+                            const processedData = Module.HEAPU8.slice(dataPtr, dataPtr + data.length);
+                            frameData.data.set(processedData);
+                            context.putImageData(frameData, 0, 0);
+
+                            // Free allocated memory
+                            Module._free(dataPtr);
+                        }, 1000 / 30); // 30 FPS
+                    });
+                } catch (err) {
+                    console.error('Error accessing webcam:', err);
+                }
+            }
+
+            startCamera();
+        };
+    </script>
+</body>
+
+</html>

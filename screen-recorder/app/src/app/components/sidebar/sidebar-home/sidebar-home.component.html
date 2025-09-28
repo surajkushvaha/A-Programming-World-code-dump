@@ -1,0 +1,57 @@
+<div class="controls-container">
+
+    <button *ngIf="!isNewRecording" class="btn" (click)="createNewRecording()">
+        <i class="fa fa-plus"></i>
+    </button>
+
+    @if(isNewRecording){
+    <div class="btn-container">
+        <span>Video Mode</span>
+        <div class="switch-field">
+            <input type="radio" id="videoonly" name="switch-video" value="videoonly" [(ngModel)]="videoMode"
+                (ngModelChange)="onVideoModeChange()" />
+            <label for="videoonly"><i class="fa fa-video-camera"></i></label>
+            <input type="radio" id="screenonly" name="switch-video" value="screenonly" [(ngModel)]="videoMode"
+                (ngModelChange)="onVideoModeChange()" />
+            <label for="screenonly"><i class="fa fa-tv"></i></label>
+            <input type="radio" id="screencamera" name="switch-video" value="screencamera" [(ngModel)]="videoMode"
+                (ngModelChange)="onVideoModeChange()" />
+            <label for="screencamera"><i class="fa fa-tv"></i> + <i class="fa fa-video-camera"></i></label>
+        </div>
+        <span>Audio Mode</span>
+        <div class="switch-field">
+            <input type="radio" id="mute" name="switch-audio" value="mute" [(ngModel)]="audioMode"
+                (ngModelChange)="onAudioModeChange()" />
+            <label for="mute"><i class="fa fa-volume-mute"></i></label>
+            <input type="radio" id="microphone" name="switch-audio" value="microphone" [(ngModel)]="audioMode"
+                (ngModelChange)="onAudioModeChange()" />
+            <label for="microphone"><i class="fa fa-microphone"></i></label>
+            <input type="radio" id="systemmicrophone" name="switch-audio" value="systemmicrophone"
+                [(ngModel)]="audioMode" (ngModelChange)="onAudioModeChange()" [disabled]="videoMode == 'videoonly'" />
+            <label for="systemmicrophone"><i class="fa fa-microphone"></i> + <i class="fa fa-volume-high"></i></label>
+            <input type="radio" id="system" name="switch-audio" value="system" [(ngModel)]="audioMode"
+                (ngModelChange)="onAudioModeChange()" [disabled]="videoMode == 'videoonly'" />
+            <label for="system"><i class="fa fa-volume-high"></i></label>
+        </div>
+    </div>
+
+    <div class="recordingName">
+        <input type="text" [(ngModel)]="recordingName.name" [disabled]="!recordingName.isEditMode" #namingForm />
+        <button class="btn" [title]="recordingName.isEditMode ? 'Save Recording Name' : 'Edit Recording Name'"
+            (click)="handleName(namingForm)">
+            <i [ngClass]="recordingName.isEditMode ? 'fa fa-save' : 'fa fa-edit'"></i>
+        </button>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn" (click)="handleStartStopRecording()">
+            <i [ngClass]="recordingState.isRecordingStarted ? 'fa fa-stop' : 'fa fa-circle-play'"
+                [title]="recordingState.isRecordingStarted ? 'Stop Recording' : 'Start Recording'"></i>
+        </button>
+        <button *ngIf="recordingState.isRecordingStarted" class="btn" (click)="handlePauseResumeRecording()">
+            <i [ngClass]="recordingState.isRecordingPaused ? 'fa fa-play' : 'fa fa-pause'"
+                [title]="recordingState.isRecordingPaused ? 'Resume Recording' : 'Pause Recording'"></i>
+        </button>
+    </div>
+    }
+</div>

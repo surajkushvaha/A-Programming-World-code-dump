@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Master Screen Recorder",
+  "version": "1.0",
+  "description": "A Chrome extension that accesses the camera, microphone, screen, and file system.",
+  "permissions": [
+    "desktopCapture",
+    "storage",
+    "contentSettings",
+    "contextMenus",
+    "debugger",
+    "downloads",
+    "downloads.open",
+    "downloads.ui",
+    "system.display",
+    "system.memory",
+    "system.storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": ["file:///*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Master Screen Recorder",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}

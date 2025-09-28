@@ -1,0 +1,428 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBX Character with MediaPipe</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three/examples/js/libs/fflate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three/examples/js/loaders/FBXLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        video {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 200px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <video class="input_video" autoplay></video>
+
+    <script>
+        let scene, camera, renderer, character;
+        let videoElement = document.querySelector('.input_video');
+
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 2, 5);
+            camera.lookAt(0, 1, 0);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 10, 5);
+            scene.add(directionalLight);
+
+            // Grid Helper
+            const gridHelper = new THREE.GridHelper(10, 10);
+            scene.add(gridHelper);
+
+            // Load FBX Character
+            const loader = new THREE.FBXLoader();
+            loader.load('Remy.fbx', (fbx) => {
+                character = fbx;
+                character.scale.set(0.02, 0.02, 0.02);
+                character.position.set(0, 0, 0);
+                character.rotation.set(0, 0, 0); // Rotate to face camera
+                scene.add(character);
+                console.log("Character Loaded:", character);
+
+                // Debug: Print available bone names
+                character.traverse((child) => {
+                    if (child.isBone) console.log("Bone Name:", child.name);
+                });
+                setTimeout(() => {
+                    let testBone = character.getObjectByName("Head"); // Replace with any other bone
+
+                    if (testBone) {
+                        console.log("Before Rotation x:", testBone.rotation.x);
+
+                        // 🔥 Forcefully apply rotation
+                        testBone.rotation.set(0, 0, 0); // Reset first
+                        testBone.rotation.x += Math.PI / 4; // Rotate 45 degrees
+                        console.log("After Rotation x:", testBone.rotation.x);
+
+                        // 🔥 Ensure all updates are applied
+                        testBone.updateMatrix();
+                        testBone.updateMatrixWorld(true);
+
+                        // 🔥 Update the skeleton explicitly
+                        if (character.skeleton) {
+                            character.skeleton.pose(); // Reset pose before applying transformation
+                            character.skeleton.update();
+                            console.log("Skeleton updated!");
+                        }
+
+                        // 🔥 Force SkinnedMesh updates
+                        character.traverse((child) => {
+                            if (child.isMesh && child.isSkinnedMesh) {
+                                child.skeleton.update();
+                                child.bindMatrix.identity(); // Reset bind pose
+                                child.bindMatrixInverse.copy(child.bindMatrix).invert(); // ✅ FIX: Use `.invert()` instead of `.getInverse()`
+                                child.geometry.computeBoundingBox();
+                                child.geometry.computeBoundingSphere();
+                                child.material.needsUpdate = true;
+                                console.log("Skinned Mesh updated!");
+                            }
+                        });
+
+                        // 🔥 Force render update
+                        renderer.render(scene, camera);
+                        console.log("Manually rotated head!");
+                    } else {
+                        console.log("Bone not found!");
+                    }
+                }, 3000);
+
+
+            });
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (character) {
+                character.traverse((child) => {
+                    if (child.isMesh || child.isBone) {
+                        child.updateMatrixWorld(true); // Force update transformations
+                    }
+                });
+            }
+            renderer.render(scene, camera);
+        }
+
+        // MediaPipe Setup
+        const holistic = new Holistic({
+            locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/holistic/${file}`
+        });
+
+        holistic.setOptions({
+            modelComplexity: 1,
+            smoothLandmarks: true,
+            enableSegmentation: true,
+            refineFaceLandmarks: true,
+            minDetectionConfidence: 0.5,
+            minTrackingConfidence: 0.5
+        });
+
+        holistic.onResults(onResults);
+
+        // Connect MediaPipe to Camera
+        const cam = new Camera(videoElement, {
+            onFrame: async () => {
+                await holistic.send({ image: videoElement });
+            },
+            width: 640,
+            height: 480
+        });
+        cam.start();
+
+        function onResults(results) {
+            if (!character || !results.poseLandmarks) {
+                console.log("No landmarks detected!");
+                return;
+            }
+
+            let landmarks = results.poseLandmarks;
+
+            // Fetch body parts from the FBX model
+            let bones = {
+                leftHand: character.getObjectByName("mixamorigLeftHand"),
+                rightHand: character.getObjectByName("mixamorigRightHand"),
+                leftElbow: character.getObjectByName("mixamorigLeftForeArm"),
+                rightElbow: character.getObjectByName("mixamorigRightForeArm"),
+                leftShoulder: character.getObjectByName("mixamorigLeftArm"),
+                rightShoulder: character.getObjectByName("mixamorigRightArm"),
+                leftHip: character.getObjectByName("mixamorigLeftUpLeg"),
+                rightHip: character.getObjectByName("mixamorigRightUpLeg"),
+                leftKnee: character.getObjectByName("mixamorigLeftLeg"),
+                rightKnee: character.getObjectByName("mixamorigRightLeg"),
+                leftAnkle: character.getObjectByName("mixamorigLeftFoot"),
+                rightAnkle: character.getObjectByName("mixamorigRightFoot"),
+                head: character.getObjectByName("mixamorigHead")
+            };
+
+            console.log("Detected Bones:", bones);
+
+            function setBoneRotation(bone, start, end) {
+                if (!bone) return;
+                let direction = new THREE.Vector3().subVectors(end, start).normalize();
+                let quaternion = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
+                // bone.quaternion.slerp(quaternion, 0.5); // Smooth rotation
+                let euler = new THREE.Euler().setFromQuaternion(quaternion, "XYZ");
+                bone.rotation.copy(euler);
+            }
+
+            function mapToThreeJS(pos) {
+                return new THREE.Vector3(
+                    (pos.x - 0.5) * 3, // Adjust scale
+                    -(pos.y - 0.5) * 3,
+                    -pos.z * 3
+                );
+            }
+
+            let joints = {
+                leftWrist: mapToThreeJS(landmarks[15]),
+                rightWrist: mapToThreeJS(landmarks[16]),
+                leftElbow: mapToThreeJS(landmarks[13]),
+                rightElbow: mapToThreeJS(landmarks[14]),
+                leftShoulder: mapToThreeJS(landmarks[11]),
+                rightShoulder: mapToThreeJS(landmarks[12]),
+                leftHip: mapToThreeJS(landmarks[23]),
+                rightHip: mapToThreeJS(landmarks[24]),
+                leftKnee: mapToThreeJS(landmarks[25]),
+                rightKnee: mapToThreeJS(landmarks[26]),
+                leftAnkle: mapToThreeJS(landmarks[27]),
+                rightAnkle: mapToThreeJS(landmarks[28]),
+                head: mapToThreeJS(landmarks[0]) // Nose landmark
+            };
+
+            // Update rotations
+            setBoneRotation(bones.leftElbow, joints.leftShoulder, joints.leftElbow);
+            setBoneRotation(bones.rightElbow, joints.rightShoulder, joints.rightElbow);
+            setBoneRotation(bones.leftHand, joints.leftElbow, joints.leftWrist);
+            setBoneRotation(bones.rightHand, joints.rightElbow, joints.rightWrist);
+            setBoneRotation(bones.leftKnee, joints.leftHip, joints.leftKnee);
+            setBoneRotation(bones.rightKnee, joints.rightHip, joints.rightKnee);
+            setBoneRotation(bones.leftAnkle, joints.leftKnee, joints.leftAnkle);
+            setBoneRotation(bones.rightAnkle, joints.rightKnee, joints.rightAnkle);
+            setBoneRotation(bones.head, joints.leftShoulder, joints.head);
+
+            character.traverse((child) => {
+                if (child.isBone) child.updateMatrixWorld(true);
+            });
+
+            renderer.render(scene, camera); // Force render
+        }
+
+        init();
+    </script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>FBX Character Tutorial</title>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/108/three.min.js'></script>
+
+    <!-- Load FBX Loader -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.108/examples/js/loaders/FBXLoader.js"></script>
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            background: #25252B;
+            width: 100%;
+            height: 100vh;
+        }
+
+        #c {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .loading {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="loading" id="js-loader">
+        <div class="loader"></div>
+    </div>
+
+    <canvas id="c"></canvas>
+
+    <script>
+        let scene, renderer, camera, model, neck, waist, mixer, clock = new THREE.Clock();
+        let possibleAnims = [], currentlyAnimating = false, raycaster = new THREE.Raycaster();
+        let loaderAnim = document.getElementById('js-loader');
+
+        function init() {
+            const MODEL_PATH = 'Remy.fbx'; // Replace with your FBX model URL
+            // const ANIM_PATH = 'https://your-animation-url.com/'; // URL to animations if separate
+            const canvas = document.querySelector('#c');
+
+            // Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf1f1f1);
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+            renderer.shadowMap.enabled = true;
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.body.appendChild(renderer.domElement);
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 5, 30);
+
+            // Lights
+            let hemiLight = new THREE.HemisphereLight(0xffffff, 0xffffff, 0.61);
+            hemiLight.position.set(0, 50, 0);
+            scene.add(hemiLight);
+
+            let dirLight = new THREE.DirectionalLight(0xffffff, 0.54);
+            dirLight.position.set(-8, 12, 8);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            // Floor
+            let floor = new THREE.Mesh(
+                new THREE.PlaneGeometry(5000, 5000),
+                new THREE.MeshPhongMaterial({ color: 0xeeeeee })
+            );
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+
+            // Load FBX Model
+            let loader = new THREE.FBXLoader();
+            loader.load(MODEL_PATH, function (fbx) {
+                model = fbx;
+                model.scale.set(0.1, 0.1, 0.1);  // Adjust size
+                model.position.set(0, -10, 0);
+                scene.add(model);
+
+                // Store references to bones
+                model.traverse(o => {
+                    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+                    if (o.isBone && o.name === 'mixamorigNeck') neck = o;
+                    if (o.isBone && o.name === 'mixamorigSpine') waist = o;
+                });
+
+                // Load Animations
+                mixer = new THREE.AnimationMixer(model);
+                // loader.load(ANIM_PATH + 'idle.fbx', function (anim) {
+                //     let idleAnim = mixer.clipAction(anim.animations[0]);
+                //     idleAnim.play();
+                // });
+
+                // // Load additional animations for interaction
+                // let animFiles = ['wave.fbx', 'jump.fbx', 'dance.fbx'];
+                // animFiles.forEach(anim => {
+                //     loader.load(ANIM_PATH + anim, function (animData) {
+                //         let clip = mixer.clipAction(animData.animations[0]);
+                //         possibleAnims.push(clip);
+                //     });
+                // });
+
+                loaderAnim.remove();
+            });
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (mixer) mixer.update(clock.getDelta());
+            renderer.render(scene, camera);
+        }
+
+        function playOnClick() {
+            if (possibleAnims.length > 0 && !currentlyAnimating) {
+                currentlyAnimating = true;
+                let anim = Math.floor(Math.random() * possibleAnims.length);
+                playModifierAnimation(possibleAnims[anim]);
+            }
+        }
+
+        function playModifierAnimation(anim) {
+            anim.setLoop(THREE.LoopOnce);
+            anim.reset();
+            anim.play();
+            setTimeout(() => { currentlyAnimating = false; }, anim._clip.duration * 1000);
+        }
+
+        function getMousePos(e) {
+            return { x: e.clientX, y: e.clientY };
+        }
+
+        function moveJoint(mouse, joint, degreeLimit) {
+            let degrees = getMouseDegrees(mouse.x, mouse.y, degreeLimit);
+            joint.rotation.y = THREE.Math.degToRad(degrees.x);
+            joint.rotation.x = THREE.Math.degToRad(degrees.y);
+        }
+
+        function getMouseDegrees(x, y, degreeLimit) {
+            let dx = 0, dy = 0, w = { x: window.innerWidth, y: window.innerHeight };
+            if (x <= w.x / 2) dx = (degreeLimit * (w.x / 2 - x) / (w.x / 2)) * -1;
+            if (x >= w.x / 2) dx = (degreeLimit * (x - w.x / 2) / (w.x / 2));
+            if (y <= w.y / 2) dy = (degreeLimit * 0.5 * (w.y / 2 - y) / (w.y / 2)) * -1;
+            if (y >= w.y / 2) dy = (degreeLimit * (y - w.y / 2) / (w.y / 2));
+            return { x: dx, y: dy };
+        }
+
+        window.addEventListener('click', playOnClick);
+        document.addEventListener('mousemove', function (e) {
+            let mousecoords = getMousePos(e);
+            if (neck && waist) {
+                moveJoint(mousecoords, neck, 50);
+                moveJoint(mousecoords, waist, 30);
+            }
+        });
+
+        init();
+    </script>
+
+</body>
+
+</html>

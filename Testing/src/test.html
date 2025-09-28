@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Video Player</title>
+  <style>
+    /* Basic styling for the player */
+    .video-player {
+      position: relative;
+      width: 80%;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .video-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .video-controls button {
+      margin: 0 5px;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 5px;
+      background: #ddd;
+      cursor: pointer;
+      margin-top: 5px;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #2196F3;
+      width: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="video-player">
+    <video id="video" width="100%" controls>
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-controls">
+      <button id="playPauseBtn">Play</button>
+      <button id="rewindBtn">Rewind 10s</button>
+      <button id="fastForwardBtn">Fast Forward 10s</button>
+      <button id="muteBtn">Mute</button>
+      <button id="fullScreenBtn">Full Screen</button>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const video = document.getElementById('video');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const rewindBtn = document.getElementById('rewindBtn');
+        const fastForwardBtn = document.getElementById('fastForwardBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const fullScreenBtn = document.getElementById('fullScreenBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.querySelector('.progress-container');
+
+        // Play/Pause button
+        playPauseBtn.addEventListener('click', () => {
+          if (video.paused) {
+            video.play();
+            playPauseBtn.textContent = 'Pause';
+          } else {
+            video.pause();
+            playPauseBtn.textContent = 'Play';
+          }
+        });
+
+        // Rewind button
+        rewindBtn.addEventListener('click', () => {
+          video.currentTime -= 10;
+        });
+
+        // Fast Forward button
+        fastForwardBtn.addEventListener('click', () => {
+          video.currentTime += 10;
+        });
+
+        // Mute button
+        muteBtn.addEventListener('click', () => {
+          video.muted = !video.muted;
+          muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+        });
+
+        // Full Screen button
+        fullScreenBtn.addEventListener('click', () => {
+          if (video.requestFullscreen) {
+            video.requestFullscreen();
+          } else if (video.mozRequestFullScreen) { /* Firefox */
+            video.mozRequestFullScreen();
+          } else if (video.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+            video.webkitRequestFullscreen();
+          } else if (video.msRequestFullscreen) { /* IE/Edge */
+            video.msRequestFullscreen();
+          }
+        });
+
+        // Update progress bar
+        video.addEventListener('timeupdate', () => {
+          const percentage = (video.currentTime / video.duration) * 100;
+          progressBar.style.width = `${percentage}%`;
+        });
+
+        // Seek functionality
+        progressContainer.addEventListener('click', (e) => {
+          const rect = progressContainer.getBoundingClientRect();
+          const offsetX = e.clientX - rect.left;
+          const totalWidth = progressContainer.offsetWidth;
+          const percentage = (offsetX / totalWidth);
+          video.currentTime = percentage * video.duration;
+        });
+      });
+
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

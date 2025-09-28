@@ -1,0 +1,14 @@
+<div class="listing-container">
+    <ul class="listing" [attr.dropzone]="isDraggable">
+        <li *ngFor="let item of items; index as i" [draggable]="isDraggable" appHandleupdownkey tabindex="0" [ngClass]="{
+            disabled: item.disabled,
+            active: selectedIndex === i,
+            dragging: draggedIndex === i,
+            'drag-over-placeholder': dragOverIndex === i && draggedIndex !== i
+          }" [attr.aria-label]="item.name" (click)="select(i)" (dragstart)="onDragStart($event, i)"
+            (dragover)="onDragOver($event, i)" (drop)="onDrop($event, i)" (dragend)="onDragEnd($event)">
+            <ng-container *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"></ng-container>
+        </li>
+    </ul>
+</div>
+  

@@ -1,0 +1,72 @@
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.listing-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 0rem;
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        li {
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            padding: 0;
+            background: white;
+            &:hover,
+            &:focus-visible {
+                background-color: color-mix(in srgb, var(--first-color) 80%, transparent);
+                cursor: pointer;
+                color: var(--white-color);
+                outline: none;
+            }
+
+            &.active {
+                background-color: var(--first-color);
+                color: var(--white-color);
+            }
+
+            &.disabled {
+                color: #aaa;
+                cursor: default;
+            }
+
+            &.dragging {
+                opacity: 1;
+                transform: scale(0.99);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                background-color: var(--first-color);
+                color: var(--white-color);
+                z-index: 100;
+                position: relative;
+            }
+
+            &.drag-over-placeholder {
+                border: 2px dashed var(--first-color);
+                min-height: 2.5rem;
+                background-color: color-mix(in srgb, var(--first-color) 15%, transparent);
+                transition: all 0.2s ease;
+            }
+        }
+    }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+}

@@ -1,0 +1,30 @@
+<aside aria-label="Main sidebar">
+    <header class="sidebar-header">
+        <h1 class="title">SolBuilder</h1>
+    </header>
+
+    <nav aria-label="Primary navigation">
+        <ul>
+          @for (item of navigationItems(); track $index) {
+            <li>
+                <a
+                    [routerLink]="item.route"
+                    routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    [attr.aria-label]="item.label"
+                   >
+                    @if (item.icon) {
+                      <span class="nav-icon">{{ item.icon }}</span>
+                    }
+                    @if (item.label) {
+                      <span class="nav-label">{{ item.label }}</span>
+                    }
+                    @if (item.badge) {
+                      <span class="nav-badge">{{ item.badge }}</span>
+                    }
+                </a>
+            </li>
+          }
+        </ul>
+    </nav>
+</aside>

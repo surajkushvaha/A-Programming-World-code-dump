@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="file" name="file" id="file">
+    <script>
+        document.getElementById('file').addEventListener('change', (event) => {
+            console.log(event.target.files[0]);
+            //create own pdf viewer without library
+            //load file as blob
+            //convert blob to data url
+            //create iframe
+            //set iframe src to data url
+            //add iframe to body
+            //add event listener to iframe onload event
+            //extract text from iframe content using a library like pdf.js or tesseract.js
+            //display extracted text in a div element
+            let file = event.target.files[0];
+            let reader = new FileReader();
+            reader.readAsText(file,true);
+            reader.onload = () => {
+                console.log(reader.result);
+            }
+            
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+.sidebar-themes{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    .container {
+        display: flex;
+        font-size: 50px;
+        label {
+            display: inline-block;
+            width: 1em;
+            height: 0.5em;
+            border-radius: 0.4em;
+            margin-left: 0.05em;
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--box-shadow-light);
+            background:var(--btn-bg);
+        }
+
+        #switch {
+            position: absolute;
+            width: 0.5em;
+            height: 0.5em;
+            border-radius: 0.5em;
+            box-shadow: var(--box-shadow-light);
+            transition: transform 0.2s ease-in;
+            background: var(--color-light);
+        }
+
+        #toggle {
+            display: none;
+            &:checked ~ label #switch {
+                transform: translatex(0.5em);
+                box-shadow: -5px 0px 28px -9px rgba(0,0,0,0.75);
+                transition: transform 0.2s ease-in;
+            }
+
+            &:checked ~ label{
+                background:var(--color-primary);
+            }
+        }
+    }
+
+    .theme-selection {
+        display: flex;
+        flex-wrap: wrap;
+        .btn{
+            width: 25px;
+            height: 25px;
+            border-radius: 10px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            background-color: var(--color-primary);
+            box-sizing: border-box;
+            &.active{
+                box-shadow: var(--box-shadow-dark);
+                border: 2px solid var(--color-dark);
+            }
+        }
+    }
+}
+
+
+

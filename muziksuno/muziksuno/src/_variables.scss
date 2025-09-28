@@ -1,0 +1,20 @@
+@import 'colors';  // Relative path from 'src/styles.scss'
+
+$primary: $blue-500;          // #2196F3
+$secondary: $deep-purple-400; // #7E57C2
+$background: $gray-50;        // #FAFAFA
+$card-panel: $gray-200;       // #EEEEEE
+$text-primary: $gray-900;     // #212121
+$text-secondary: $gray-600;   // #757575
+
+
+$primary-dark: $blue-300;         // #64B5F6
+$secondary-dark: $deep-purple-200;// #B39DDB
+$background-dark: $gray-900;      // #212121
+$card-panel-dark: $gray-800;      // #424242
+$text-primary-dark: $gray-50;     // #FAFAFA
+$text-secondary-dark: $blue-gray-400; // #78909C
+
+$success: $green-500;  // #4CAF50
+$warning: $amber-500;  // #FFC107
+$error: $red-500;      // #F44336

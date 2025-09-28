@@ -1,0 +1,40 @@
+<table>
+  <thead>
+    <tr cdkDropList (cdkDropListDropped)="dropColumn($event)" cdkDropListOrientation="horizontal">
+      @for (col of tableConfig().columns; track getColUid(col)) {
+      <th cdkDrag [title]="col.tooltip">
+        @switch (col.type) {
+        @case ('template') {
+        @if(col.showableName) {
+        <span class="header-label">{{ col.header }}</span>
+        } @else {
+        <ng-container [ngTemplateOutlet]="col.template" [ngTemplateOutletContext]="{ $implicit: col }"></ng-container>
+        }
+        }
+        @case ('string') {
+        <span >{{ col.header }}</span>
+        }
+        }
+      </th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for(row of tableConfig().data; track getRowUid(row)){
+    <tr>
+      @for (col of tableConfig().columns; track getColUid(col)) {
+      <td [title]="col.tooltip">
+        @switch (col.type) {
+        @case ('template') {
+        <ng-container [ngTemplateOutlet]="col.template" [ngTemplateOutletContext]="{ $implicit: row }"></ng-container>
+        }
+        @case ('string') {
+        <span >{{ row[col.field] }}</span>
+        }
+        }
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>

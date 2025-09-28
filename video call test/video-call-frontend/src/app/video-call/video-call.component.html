@@ -1,0 +1,16 @@
+<div>
+    <label for="username">Enter your username:</label>
+    <input [(ngModel)]="username" id="username" />
+    <button (click)="registerUser()">Register</button>
+</div>
+
+<div>
+    <label for="targetUsername">Call user:</label>
+    <input [(ngModel)]="targetUsername" id="targetUsername" />
+    <button (click)="startCall()">Start Call</button>
+</div>
+
+<div class="video-container">
+    <video id="localVideo" autoplay muted></video>
+    <video id="remoteVideo" autoplay></video>
+</div>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <base href="./">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Screen Recorder</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="canvas">
+            <div class="combined-preview">
+                <div id="canvas-item"></div>
+                <div class="preview-title">Preview</div>
+            </div>
+            <div class="side-previews">
+                <div class="camera-preview">
+                    <video id="camera" autoplay muted></video>
+                </div>
+                <div class="screen-preview">
+                    <video id="screen" autoplay muted></video>
+                </div>
+                <div class="audio-preview">
+                    <audio id="microphone" autoplay muted></audio>
+                </div>
+            </div>
+        </div>
+        <div class="control">
+            <div class="control-bar" id="control-bar"></div>
+        </div>
+    </div>
+    <div class="modal hide" id="setting-modal">
+        <div class="modal-container">
+            <header class="header">
+                <div class="title">Master Screen Recording</div>
+                <div class="fas fa-xmark" id="modal-close"></div>
+            </header>
+            <div class="modal-sidebar">
+                <div class="sidebar-list">
+                    <div>Preferences</div>
+                    <div>History</div>
+                    <div>Settings</div>
+                    <div>Permissions</div>
+                    <div>About</div>
+                </div>
+                <div class="list-contains"></div>
+            </div>
+        </div>
+    </div>
+    <div id="download-modal" class="modal hide">
+        <div class="modal-content">
+            <span id="download-modal-close" class="close">&times;</span>
+            <h2>Download Recordings</h2>
+            <button id="download-video-btn">Download Video</button>
+            <button id="download-screen-btn">Download Screen</button>
+            <button id="download-audio-btn">Download Audio</button>
+            <button id="download-combined-btn">Download Combined</button>
+        </div>
+    </div>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+@use "tailwindcss";
+
+:root {
+    --light-background: #f9fafb;
+    --light-text: #333333;
+    --light-hover: #d7d7d7;
+
+    --dark-background: #2d3748;
+    --dark-text: #e2e8f0;
+    --dark-hover: #4a5568;
+    --dark-item-hover: #4a5568;
+    --dark-item-text: #ffffff;
+}
+.icons {
+    width: 24px;
+    height: 24px;
+    fill: var(--light-text, #333); // Equivalent to fill-gray-500
+    transition: fill 0.075s ease;
+
+    @media (prefers-color-scheme: dark) {
+        fill: var(--dark-text, #e2e8f0); // Equivalent to dark:fill-gray-400
+    }
+}

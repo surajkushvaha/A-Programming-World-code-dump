@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 2px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: -webkit-linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            background: linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+        }
+        .circle{
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #262525;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .circle svg{
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .outer-circle{
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            /* border: 2px  dashed white;
+            border-style: dotted ;
+            border; */
+        }
+        .date{
+            font-size: 12px;
+        }
+        .time{
+            font-size: 2.8rem;
+            font-weight: 600;
+        }
+        .kal{
+            font-size: 12px;
+        }
+        .health{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .heart{
+            position: relative;
+            width: 20px;
+            height: 20px;
+        }
+        .heartbeat {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .heart::before{
+            content: "❤️";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            transform: scale(0.8);
+            animation: beat 0.8s linear infinite;
+            transform-origin: center;
+        }
+
+        @keyframes beat {
+            0%{
+                transform: scale(0.8);
+            }
+            50%{
+                transform: scale(1);
+            }
+            100%{
+                transform: scale(0.8);
+            }
+        }
+
+        .ring circle{
+            stroke: red;
+            stroke-width: 2px;
+            fill: none;
+            stroke-dasharray: 600;
+            animation: round 3s linear infinite;
+            transform: rotate(-90deg) ;
+            transform-origin: center center
+
+        }
+        @keyframes round {
+            0%{
+                stroke-dashoffset: 600;
+                transform: rotate(-90deg) scaleY(1);
+            }
+            50%{
+                stroke-dashoffset: 0;
+                transform: rotate(-90deg) scaleY(1);
+
+            }
+            50.01%{
+                transform: rotate(-90deg) scaleY(-1);
+
+            }
+            
+            100%{
+                stroke-dashoffset: 600;
+                transform: rotate(-90deg) scaleY(-1);
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="center">
+            <div class="circle">
+                <svg height="200" width="200">
+                    <circle cx="100" cy="100" r="85" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="2,8" />
+                </svg>
+                <svg class="ring" height="200" width="200">
+                    <circle cx="100" cy="100" r="90" />
+                </svg>
+                <div class="outer-circle">
+                    <div class="date">MON 15 JAN 2015</div>
+                    <div class="time">12:00</div>
+                    <div class="health">
+                        <div class="heartbeat">
+                            <div class="heart"></div>
+                            <span>81</span>
+                        </div>
+                        <div class="kal">1248 KCAL</div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

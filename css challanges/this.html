@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <a href="./index.html">Back</a>
+    <!-- <iframe src="./iframe.html"  frameborder="0"></iframe> -->
+    <h1>this file should not visible when inspect open</h1>
+    <script>
+        const isOpen = function () {
+            const startTime = Date.now();
+
+            // Execute a no-op function in a way that makes use of the Function constructor
+            (function () { }).constructor("debugger")();
+
+            const endTime = Date.now();
+            const timeDiff = endTime - startTime;
+
+            // Resolve with true if time difference is greater than 100ms, indicating DevTools might be open
+            return timeDiff > 100;
+        }
+        setInterval(() => {
+            console.log(isOpen());
+            if (isOpen()){
+                console.log('this file should not visible when inspect open');
+                window.location.href = './index.html';
+            }
+        }, 100)
+    </script>
+</body>
+
+</html>

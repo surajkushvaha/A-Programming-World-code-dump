@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 2px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            /* background: -webkit-linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%); */
+            background: aliceblue;
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .main {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 280px;
+            height: 220px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 10px 10px 20px 0px rgba(0, 0, 0, 0.2);
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 60px;
+            padding: 0 20px;
+            background-color: blueviolet;
+            color: white;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .big-font {
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .small-font {
+            font-size: 12px;
+            font-weight: 400
+        }
+
+        .map {
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            width: 100%;
+            height: 10px;
+            padding: 20px;
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            overflow: hidden;
+            font-size: 10px;
+            font-weight: 400;
+            gap: 20px;
+        }
+
+        .map-list {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .red {
+            background-color: red;
+            width: 10px;
+            height: 2px;
+        }
+
+        .blue {
+            background-color: blue;
+            width: 10px;
+            height: 2px;
+        }
+
+        .graph-panel {
+            position: relative;
+            height: 82px;
+            padding: 5px;
+        }
+
+        .graph {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            padding: 5px;
+        }
+
+        .line {
+            width: 100%;
+            height: 38px;
+            border-top: 1px solid gray;
+        }
+
+        .line:nth-child(2) {
+            border-bottom: 1px solid gray;
+        }
+
+        .days {
+            display: block;
+            width: 280px;
+        }
+
+        .day {
+            display: inline-block;
+            width: 36px;
+            font-size: 10px;
+            text-transform: uppercase;
+            text-align: center;
+            color: #4f4d4d;
+            line-height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="center">
+            <div class="main">
+                <div class="top-header">
+                    <div class="left">
+                        <span class="big-font">Weekly Report</span><br>
+                        <span class="small-font">01. Feb -07. Feb</span>
+                    </div>
+                    <div class="right">
+                        <span class="small-font">Revenue</span><br>
+                        <span class="big-font">$ 3621.79</span>
+                    </div>
+                </div>
+                <div class="map">
+                    <div class="map-list"><span class="red"></span><span class="title">Views</span></div>
+                    <div class="map-list"><span class="blue"></span><span class="title">Purchases</span></div>
+                </div>
+                <div class="graph-panel">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="graph">
+                        <svg viewBox="0 0 270 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <style>
+                                    .tooltip {
+                                        font-size: 10px;
+                                        fill: white;
+                                        pointer-events: none;
+                                    }
+                                    .tooltip-bg {
+                                        fill: red;
+                                        pointer-events: none;
+                                    }
+                                    .hidden {
+                                        visibility: hidden;
+                                    }
+                                    .visible {
+                                        visibility: visible;
+                                    }
+                                </style>
+                            </defs>
+                            <polyline stroke="blue" fill="none" stroke-width="2" points="9,61 50,50 90,65 130,55 171,61 211,74 251,64" />
+                            <circle cx="9" cy="61" r="4" fill="blue" data-tooltip="26" />
+                            <circle cx="50" cy="50" r="4" fill="blue" data-tooltip="41" />
+                            <circle cx="90" cy="65" r="4" fill="blue" data-tooltip="22" />
+                            <circle cx="130" cy="55" r="4" fill="blue" data-tooltip="36" />
+                            <circle cx="171" cy="61" r="4" fill="blue" data-tooltip="25" />
+                            <circle cx="211" cy="74" r="4" fill="blue" data-tooltip="13" />
+                            <circle cx="251" cy="64" r="4" fill="blue" data-tooltip="20" />
+                            <polyline stroke="red" fill="none" stroke-width="2" points="9,46 50,12 90,23 130,11 171,38 211,48 251,19" />
+                            <circle cx="9" cy="46" r="4" fill="red" data-tooltip="458" />
+                            <circle cx="50" cy="12" r="4" fill="red" data-tooltip="812" />
+                            <circle cx="90" cy="23" r="4" fill="red" data-tooltip="746" />
+                            <circle cx="130" cy="11" r="4" fill="red" data-tooltip="877" />
+                            <circle cx="171" cy="38" r="4" fill="red" data-tooltip="517" />
+                            <circle cx="211" cy="48" r="4" fill="red" data-tooltip="434" />
+                            <circle cx="251" cy="19" r="4" fill="red" data-tooltip="458" />
+                            <g id="tooltip-group" class="hidden">
+                                <rect id="tooltip-bg" class="tooltip-bg" width="30" height="20" rx="5" ry="5"></rect>
+                                <polygon id="tooltip-pointer" class="tooltip-bg" points="0,0 10,0 5,10"></polygon>
+                                <text id="tooltip" class="tooltip" x="5" y="15"></text>
+                            </g>
+                            <script>
+                                const tooltipGroup = document.getElementById('tooltip-group');
+                                const tooltipText = document.getElementById('tooltip');
+                                const tooltipBg = document.getElementById('tooltip-bg');
+                                const tooltipPointer = document.getElementById('tooltip-pointer');
+                                const svg = document.querySelector('svg');
+                                document.querySelectorAll('circle').forEach(circle => {
+                                    circle.addEventListener('mouseover', function (event) {
+                                        const tooltipContent = circle.getAttribute('data-tooltip');
+                                        tooltipText.textContent = tooltipContent;
+                                        tooltipBg.style.fill = circle.getAttribute('fill');
+                                        tooltipPointer.style.fill = circle.getAttribute('fill');
+                                        const svgRect = svg.getBoundingClientRect();
+                                        let x = event.clientX - svgRect.left - tooltipBg.getAttribute('width') / 2;
+                                        let y = event.clientY - svgRect.top - 40; // Adjusted for pointer
+                                        if (x < 0) {
+                                            x = 0;
+                                        }
+                                        if (x + parseFloat(tooltipBg.getAttribute('width')) > svgRect.width) {
+                                            x = svgRect.width - parseFloat(tooltipBg.getAttribute('width'));
+                                        }
+                                        if (y < 0) {
+                                            y = 0;
+                                        }
+                                        if (y + parseFloat(tooltipBg.getAttribute('height')) + 10 > svgRect.height) { // 10 for the pointer height
+                                            y = svgRect.height - parseFloat(tooltipBg.getAttribute('height')) - 10;
+                                        }
+                                        tooltipGroup.setAttribute('transform', `translate(${x}, ${y})`);
+                                        tooltipPointer.setAttribute('points', `${15 - 5},20 ${15 + 5},20 ${15},30`);
+                                        tooltipGroup.classList.remove('hidden');
+                                        tooltipGroup.classList.add('visible');
+                                    });
+                                    circle.addEventListener('mouseout', function () {
+                                        tooltipGroup.classList.remove('visible');
+                                        tooltipGroup.classList.add('hidden');
+                                    });
+                                });
+                            </script>
+                        </svg>                                            
+                    </div>
+                </div>
+                <div class="days">
+                    <span class="day">Mon</span>
+                    <span class="day">Tue</span>
+                    <span class="day">Wed</span>
+                    <span class="day">Thu</span>
+                    <span class="day">Fri</span>
+                    <span class="day">Sat</span>
+                    <span class="day">Sun</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

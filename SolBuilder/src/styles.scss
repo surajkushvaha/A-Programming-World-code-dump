@@ -1,0 +1,512 @@
+// =============================================================================
+// MAIN STYLES ENTRY POINT - WCAG AA/AAA COMPLIANT
+// =============================================================================
+
+// Import WCAG-compliant theming system
+@use './styles/css-variables';
+
+
+// Import design system variables if using Sass
+// @use './styles/design-system-variables' as vars;
+
+// =============================================================================
+// BASE STYLES WITH ACCESSIBILITY FOCUS
+// =============================================================================
+
+html {
+  // Set base font size for rem calculations
+  font-size: 16px; // WCAG recommended base size
+
+  // Smooth scrolling with motion preference respect
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  // Reset margins and set base styles
+  margin: 0;
+  padding: 0;
+
+  // Typography - WCAG compliant
+  font-family: var(--font-family-sans);
+  font-size: var(--text-base); // 16px minimum
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal); // 1.5 for readability
+
+  // Colors with proper contrast
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+
+  // Ensure text remains readable during font loading
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  // Support for color scheme
+  color-scheme: light dark;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+// =============================================================================
+// UNIVERSAL BOX-SIZING AND ACCESSIBILITY
+// =============================================================================
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+// =============================================================================
+// FOCUS MANAGEMENT - WCAG 2.4.7 (AA)
+// =============================================================================
+
+// Remove default focus styles and add accessible ones
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+
+  // Ensure focus is visible in Windows High Contrast Mode
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
+}
+
+// Skip links for keyboard navigation
+.skip-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+
+  a {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-border-focus);
+    font-weight: var(--font-medium);
+
+    &:focus {
+      top: 6px;
+    }
+  }
+}
+
+// =============================================================================
+// TYPOGRAPHY - WCAG 1.4.8 (AAA) Text spacing
+// =============================================================================
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+
+  // Ensure headings are properly spaced for readability
+  + p, + ul, + ol, + div {
+    margin-top: var(--spacing-sm);
+  }
+}
+
+h1 {
+  font-size: var(--text-4xl);
+  margin-bottom: var(--spacing-lg);
+
+  @media (max-width: 768px) {
+    font-size: var(--text-3xl);
+  }
+}
+
+h2 {
+  font-size: var(--text-3xl);
+
+  @media (max-width: 768px) {
+    font-size: var(--text-2xl);
+  }
+}
+
+h3 {
+  font-size: var(--text-2xl);
+}
+
+h4 {
+  font-size: var(--text-xl);
+}
+
+h5 {
+  font-size: var(--text-lg);
+}
+
+h6 {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+  line-height: var(--leading-normal);
+
+  // WCAG 1.4.8 - Ensure proper spacing between paragraphs
+  + p {
+    margin-top: var(--spacing-md);
+  }
+}
+
+// Lists with proper spacing
+ul, ol {
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+  padding-left: var(--spacing-lg);
+
+  li {
+    margin-bottom: var(--spacing-xs);
+    line-height: var(--leading-normal);
+  }
+}
+
+// =============================================================================
+// INTERACTIVE ELEMENTS - WCAG 2.5.5 (AAA) Touch targets
+// =============================================================================
+
+button, input[type="button"], input[type="submit"], input[type="reset"] {
+  min-height: var(--touch-target-comfortable);
+  min-width: var(--touch-target-comfortable);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border-primary);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: var(--transition-normal);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg-tertiary);
+    border-color: var(--color-border-secondary);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-border-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    color: var(--color-text-disabled);
+  }
+
+  // High contrast mode support
+  @media (forced-colors: active) {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonBorder;
+
+    &:focus {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+}
+
+// Form inputs
+input, textarea, select {
+  min-height: var(--touch-target-comfortable);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  border: 2px solid var(--color-border-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transition: var(--transition-normal);
+
+  &:focus {
+    border-color: var(--color-border-focus);
+    outline: var(--focus-ring-width) solid var(--color-border-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &:invalid {
+    border-color: var(--color-border-error);
+  }
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  // High contrast mode
+  @media (forced-colors: active) {
+    background: Field;
+    color: FieldText;
+    border: 1px solid ButtonBorder;
+  }
+}
+
+// Links with proper contrast and touch targets
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: var(--transition-fast);
+
+  // Ensure adequate touch target for links
+  min-height: var(--touch-target-min);
+  display: inline-block;
+
+  &:hover {
+    color: var(--color-primary-dark);
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-border-focus);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--radius-sm);
+  }
+
+  &:visited {
+    color: var(--color-quinary);
+  }
+
+  // High contrast mode
+  @media (forced-colors: active) {
+    color: LinkText;
+
+    &:visited {
+      color: VisitedText;
+    }
+  }
+}
+
+// =============================================================================
+// UTILITY CLASSES - WCAG COMPLIANT
+// =============================================================================
+
+// Spacing utilities with proper scale
+@for $i from 0 through 5 {
+  $spacing: if($i == 0, 'xs',
+             if($i == 1, 'xs',
+             if($i == 2, 'sm',
+             if($i == 3, 'md',
+             if($i == 4, 'lg', 'xl')))));
+
+  .m-#{$i} { margin: var(--spacing-#{$spacing}) !important; }
+  .mt-#{$i} { margin-top: var(--spacing-#{$spacing}) !important; }
+  .mr-#{$i} { margin-right: var(--spacing-#{$spacing}) !important; }
+  .mb-#{$i} { margin-bottom: var(--spacing-#{$spacing}) !important; }
+  .ml-#{$i} { margin-left: var(--spacing-#{$spacing}) !important; }
+
+  .p-#{$i} { padding: var(--spacing-#{$spacing}) !important; }
+  .pt-#{$i} { padding-top: var(--spacing-#{$spacing}) !important; }
+  .pr-#{$i} { padding-right: var(--spacing-#{$spacing}) !important; }
+  .pb-#{$i} { padding-bottom: var(--spacing-#{$spacing}) !important; }
+  .pl-#{$i} { padding-left: var(--spacing-#{$spacing}) !important; }
+}
+
+
+// Text utilities with proper contrast
+.text-primary { color: var(--color-primary) !important; }
+.text-secondary { color: var(--color-secondary) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-error { color: var(--color-error) !important; }
+.text-muted { color: var(--color-text-muted) !important; }
+
+.text-center { text-align: center !important; }
+.text-left { text-align: left !important; }
+.text-right { text-align: right !important; }
+
+// Font size utilities
+.text-xs { font-size: var(--text-xs) !important; }
+.text-sm { font-size: var(--text-sm) !important; }
+.text-base { font-size: var(--text-base) !important; }
+.text-lg { font-size: var(--text-lg) !important; }
+.text-xl { font-size: var(--text-xl) !important; }
+.text-2xl { font-size: var(--text-2xl) !important; }
+
+// Font weight utilities
+.font-light { font-weight: var(--font-light) !important; }
+.font-normal { font-weight: var(--font-normal) !important; }
+.font-medium { font-weight: var(--font-medium) !important; }
+.font-semibold { font-weight: var(--font-semibold) !important; }
+.font-bold { font-weight: var(--font-bold) !important; }
+
+// Background utilities
+.bg-primary { background-color: var(--color-bg-primary) !important; }
+.bg-secondary { background-color: var(--color-bg-secondary) !important; }
+.bg-tertiary { background-color: var(--color-bg-tertiary) !important; }
+.bg-panel { background-color: var(--color-bg-panel) !important; }
+
+// Border utilities
+.border { border: 1px solid var(--color-border-primary) !important; }
+.border-2 { border: 2px solid var(--color-border-primary) !important; }
+.border-primary { border-color: var(--color-border-primary) !important; }
+.border-secondary { border-color: var(--color-border-secondary) !important; }
+.border-focus { border-color: var(--color-border-focus) !important; }
+
+.rounded { border-radius: var(--radius-md) !important; }
+.rounded-sm { border-radius: var(--radius-sm) !important; }
+.rounded-lg { border-radius: var(--radius-lg) !important; }
+.rounded-xl { border-radius: var(--radius-xl) !important; }
+.rounded-full { border-radius: var(--radius-full) !important; }
+
+// Display utilities
+.hidden { display: none !important; }
+.block { display: block !important; }
+.inline { display: inline !important; }
+.inline-block { display: inline-block !important; }
+.flex { display: flex !important; }
+.inline-flex { display: inline-flex !important; }
+.grid { display: grid !important; }
+
+// Flexbox utilities
+.flex-row { flex-direction: row !important; }
+.flex-col { flex-direction: column !important; }
+.flex-wrap { flex-wrap: wrap !important; }
+.flex-nowrap { flex-wrap: nowrap !important; }
+
+.justify-start { justify-content: flex-start !important; }
+.justify-center { justify-content: center !important; }
+.justify-end { justify-content: flex-end !important; }
+.justify-between { justify-content: space-between !important; }
+.justify-around { justify-content: space-around !important; }
+.justify-evenly { justify-content: space-evenly !important; }
+
+.items-start { align-items: flex-start !important; }
+.items-center { align-items: center !important; }
+.items-end { align-items: flex-end !important; }
+.items-stretch { align-items: stretch !important; }
+.items-baseline { align-items: baseline !important; }
+
+// =============================================================================
+// RESPONSIVE UTILITIES
+// =============================================================================
+
+@media (max-width: 767px) {
+  .hidden-mobile { display: none !important; }
+  .text-center-mobile { text-align: center !important; }
+}
+
+@media (min-width: 768px) {
+  .hidden-desktop { display: none !important; }
+}
+
+// =============================================================================
+// ANIMATION RESPECT FOR ACCESSIBILITY
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// =============================================================================
+// ERROR AND SUCCESS STATES
+// =============================================================================
+
+.error {
+  color: var(--color-error);
+  border-color: var(--color-border-error);
+}
+
+.success {
+  color: var(--color-success);
+  border-color: var(--color-border-success);
+}
+
+.warning {
+  color: var(--color-warning);
+  border-color: var(--color-border-warning);
+}
+
+// =============================================================================
+// CARD COMPONENT WITH ACCESSIBILITY
+// =============================================================================
+
+.card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+
+  &:focus-within {
+    border-color: var(--color-border-focus);
+  }
+
+  .card-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-primary);
+  }
+
+  .card-content {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+}
+
+.cdk-overlay-container {
+  z-index: var(--z-modal) !important;
+}
+// .cdk-dialog-container{
+//   display: flex !important;
+//   justify-content: center !important;
+//   align-items: center !important;
+//   width: 100dvw !important;
+//   height: 100dvh !important;
+
+// }
+
+.cdk-global-overlay-wrapper {
+  // .app-form-dialog {
+  //   width: 100%;
+  //   height: 100%;
+  //   max-width: 600px;
+  //   max-height: 90vh;
+  //   overflow-y: auto;
+  //   background: var(--color-bg-panel);
+  //   border-radius: var(--radius-lg);
+  //   box-shadow: var(--shadow-lg);
+  //   padding: var(--spacing-lg);
+  //   display: flex;
+  //   flex-direction: column;
+  //   gap: var(--spacing-md);
+
+  //   @media (max-width: 768px) {
+  //     width: 90%;
+  //     height: auto;
+  //     max-height: 80vh;
+  //   }
+  // }
+}

@@ -1,0 +1,95 @@
+# 👤 User & 🏢 Organization Architecture Design
+
+## 🧑‍💻 Personal Account vs Organization Account
+
+### ✅ Personal Account (`isPersonal: true`)
+
+- User ka khud ka account hai.
+- Full access and control khud ke data, security settings, 2FA, etc. pe hota hai.
+- Kisi organization se directly linked nahi hota.
+- Default org assignment nahi hoti unless user joins one.
+
+### 🏢 Organization Managed Account (`isPersonal: false`)
+
+- User ek ya zyada orgs ka member ban sakta hai.
+- Org-specific login policies (2FA, session timeout, etc.) apply hongi.
+- User ka kuch access restricted ho sakta hai based on org policy.
+- Org decides ki user kya kar sakta hai, kaun si setting allowed hai, etc.
+
+---
+
+## 🔄 Auto Organization Assignment on Signup
+
+| Scenario                                                        | Outcome                                      |
+| --------------------------------------------------------------- | -------------------------------------------- |
+| User signup via Microsoft/Outlook email (e.g. `@microsoft.com`) | Default org could be `Microsoft`, if matched |
+| User signs up via regular flow                                  | No org assigned, `isPersonal = true`         |
+| Invite-based signup from org                                    | Assigned to org, `isPersonal = false`        |
+
+---
+
+## 🔐 Org Policy Enforcement
+
+- Org policy defined via `OrganizationPolicyEntity`:
+  - `forceTwoFactor`
+  - `sessionTimeoutMinutes`
+  - `forceReauthentication`
+- Ye policies override kar sakti hain user ki personal settings, if `isPersonal = false`.
+
+---
+
+## 🧑‍🤝‍🧑 Shared Employee Model
+
+- A user can be member of multiple orgs:
+  - via `UserOrganizationEntity`
+  - Role per org: `owner`, `admin`, `member`
+- Jab user login karega:
+  - Agar multiple orgs hain: **choose one** (or store last used)
+  - Wo org ki policy load hogi
+- Agar personal + org dono hain: **context switch** ki facility honi chahiye
+
+---
+
+## ✍️ Creator / Ownership Logic
+
+- Har user ka `createdBy` ho sakta hai:
+  - self-created (personal): `createdBy = user.id`
+  - org-created: `createdBy = org.id`
+- Isse audit mein pata chalega ki user kisne banaya
+
+---
+
+## 🧪 Suggested Fields
+
+| Entity                 | Field                              |
+| ---------------------- | ---------------------------------- |
+| UserEntity             | `isPersonal: boolean`              |
+| UserEntity             | `defaultOrgId?: number`            |
+| UserOrganizationEntity | `isActive: boolean`, `role`        |
+| OrganizationEntity     | `policy: OrganizationPolicyEntity` |
+| SessionEntity          | `contextOrgId` (for switching)     |
+| UserAuditEntity        | `createdBy` → user/org id          |
+
+---
+
+## 📊 Example User Flow
+
+1. Ram signs up using Gmail → `isPersonal = true`
+2. Org "CodeInc" invites him → adds him via `UserOrganizationEntity`
+3. He logs in and selects either:
+   - Personal context (self-managed)
+   - Org context (with enforced 2FA, etc.)
+
+---
+
+## ✅ Ready-to-use TypeORM Entities
+
+> Refer to the `user-entities.ts` file for the complete implementation
+
+---
+
+💡 **Future Ideas**:
+
+- Auto-suspend user if removed from all orgs (if not personal)
+- Consent tracking per org/policy
+- SSO provider switching between orgs

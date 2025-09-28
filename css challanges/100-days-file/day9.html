@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        *{
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 5px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: -webkit-linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            background: linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .footer{
+            width: 100%;
+            height: 100px;
+            background-color: #fff;
+            display: flex;
+            /* justify-content: center; */
+            align-items: center;
+            text-align: center;
+            font-size: 1em;
+            padding:1em;
+        }
+        .degree{
+            font-size: 3em;
+            font-weight: 300;
+            flex: 1;
+        }
+        .weather-info{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            flex: 2;
+            text-align: left;
+            font-weight: 200;
+        }
+        .wind, .humidity{
+            font-size: 1em;
+        }
+        .date-wise{
+            flex: 2;
+            text-align: right;
+            font-weight: 300;
+        }
+        .day strong{
+            font-weight: 500;
+        }
+        .main{
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 3em;
+            position: relative;
+            background-color: #1A2238;
+            overflow: hidden;
+        }
+        .mountain-shape-1{
+            position: absolute;
+            width: 380px;
+            height: 240px;
+            background-color: #303C5D;
+            bottom: -140px;
+            left: 20px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .mountain-shape-2{
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: #303C5D;
+            bottom: -230px;
+            left: -150px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .mountain-shape-3{
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: #303C5D;
+            bottom: -240px;
+            left: 280px;
+            z-index: 2;
+            border-radius: 50%;
+        }
+        .mountain-shape-4{
+            position: absolute;
+            width: 340px;
+            height: 320px;
+            background-color: #26314F;
+            bottom: -200px;
+            left: -70px;
+            border-radius: 50%;
+        }
+        .mountain-shape-5{
+            position: absolute;
+            width: 400px;
+            height: 300px;
+            background-color: #26314F;
+            bottom: -180px;
+            left: 150px;
+            border-radius: 50%;
+        }
+        .moon{
+            width: 60px;
+            height: 60px;
+            background-color: #F6EDBD;
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            border-radius: 50%;
+            z-index: 0;
+            overflow: hidden;
+            box-shadow: 0px 0px 20px 0px #F6EDBD;
+            animation: moon 0.5s linear ;
+            animation-iteration-count: 1;
+        }
+    
+        .dark-circle{
+            background-color: #ECE1A8;
+            position: absolute;
+            border-radius: 50%;
+            z-index: 3;
+        }
+        .d1{
+            top: 30px;
+            left: 30px;
+            width: 7px;
+            height: 7px;
+        }
+        .d2{
+            top: 0;
+            left: 40px;
+            width: 10px;
+            height: 10px;
+        }
+        .d3{
+            top: 20px;
+            left: 20px;
+            width: 5px;
+            height: 5px;
+        }
+        .d4{
+            top: 30px;
+            left: 0px;
+            width: 10px;
+            height: 10px;
+        }
+        .d5{
+            top: 30px;
+            left: 50px;
+            width: 10px;
+            height: 10px;
+        }
+        .d6{
+            top: 0px;
+            left: 20px;
+            width: 10px;
+            height: 10px;
+        }
+        .d7{
+            bottom: 0px;
+            left: 20px;
+            width: 10px;
+            height: 10px;
+        }
+        .d8{
+            bottom: 0px;
+            left: 0px;
+            width: 10px;
+            height: 10px;
+        }
+        .d9{
+            bottom: 0px;
+            left: 40px;
+            width: 10px;
+            height: 10px;
+        }
+        .d10{
+            bottom: 40px;
+            left: 30px;
+            width: 10px;
+            height: 10px;
+        }
+        .d11{
+            bottom: 10px;
+            left: 50px;
+            width: 10px;
+            height: 10px;
+        }
+        .rain{
+            position: absolute;
+            width: 100%;
+            height: 300px;
+            z-index: 4;
+        }
+        .drop-big,.drop-small,.drop-medium{
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #7FC1F9;
+            left: 10px;
+            z-index: 4;
+            animation: rain 0.8s linear 1.76s infinite;
+            animation-timing-function: linear;
+            border-radius: 50%;
+            animation-fill-mode: both;
+            transform: translate3d(30px,0px,0px) scaleX(1) scaleY(1);
+        }
+        .drop-medium{
+            width: 8px;
+            height: 8px;
+            animation-delay: 1s;
+            background-color: #7FC1F9;
+            animation: rain 1.4s linear 0.92s infinite;
+        }
+        .drop-small{
+            width: 6px;
+            height: 6px;
+            animation-delay: 0.8s;
+            background-color: #7FC1F9;
+            animation: rain 2s linear 0.6s infinite;
+        }
+        .drop-big:nth-child(2){
+            left: 60px;
+            animation-delay: 1.1s;
+        }
+        .drop-big:nth-child(3){
+            left: 110px;
+            animation-delay: 1.0s;
+        }
+        .drop-big:nth-child(4){
+            left: 160px;
+            animation-delay: 0.9s;
+        }
+        .drop-big:nth-child(5){
+            left: 210px;
+            animation-delay: 0.8s;
+        }
+        .drop-big:nth-child(6){
+            left: 260px;
+            animation-delay: 0.7s;
+        }
+        .drop-big:nth-child(7){
+            left: 320px;
+            animation-delay: 0.6s;
+        }
+        .drop-small2{
+            left: 40;
+            animation-delay: 0.7s;
+        }
+        .drop-small3{
+            left: 90px;
+            animation-delay: 0.6s;
+        }
+        .drop-small4{
+            left: 130px;
+            animation-delay: 0.5s;
+        }
+        .drop-small5{
+            left: 180px;
+            animation-delay: 0.2s;
+        }
+        .drop-small6{
+            left: 230px;
+            animation-delay: 0.9s;
+        }
+        .drop-small7{
+            left: 360px;
+            animation-delay: 0.1s;
+        }
+        .drop-medium2{
+            left: 25px;
+            animation-delay: 0.4s;
+        }
+        .drop-medium3{
+            left: 80px;
+            animation-delay: 0.3s;
+        }
+        .drop-medium4{
+            left: 160px;
+            animation-delay: 0.4s;
+        }
+        .drop-medium5{
+            left: 240px;
+            animation-delay: 0.2s;
+        }
+        .drop-medium6{
+            left: 380px;
+            animation-delay: 0.6s;
+        }
+        .drop-medium7{
+            left: 0px;
+            animation-delay: 0.1s;
+        }
+        @keyframes rain{
+            0%{
+                transform: translate3d(30px,0px,0px) scaleX(1) scaleY(1);
+            }
+            95%{
+                transform: translate3d(10px,290px,0px) scaleX(1) scaleY(1);
+            }
+            100%{
+                transform: translate3d(10px,300px,0px) scaleX(3) scaleY(1) ;
+            }
+        }
+        .rain{
+            transform: skewX(-10deg);
+        }
+        @keyframes moon{
+            0%{
+                top: 200px;
+            }
+            100%{
+                top: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="center">
+            <div class="main">
+                <div class="moon">
+                    <div class="dark-circle d1"></div>
+                    <div class="dark-circle d2"></div>
+                    <div class="dark-circle d3"></div>
+                    <div class="dark-circle d4"></div>
+                    <div class="dark-circle d5"></div>
+                    <div class="dark-circle d6"></div>
+                    <div class="dark-circle d7"></div>
+                    <div class="dark-circle d8"></div>
+                    <div class="dark-circle d9"></div>
+                    <div class="dark-circle d10"></div>
+                    <div class="dark-circle d11"></div>
+                </div>
+                <div class="mountain">
+                    <div class="mountain-shape-1"></div>
+                    <div class="mountain-shape-2"></div>
+                    <div class="mountain-shape-3"></div>
+                    <div class="mountain-shape-4"></div>
+                    <div class="mountain-shape-5"></div>
+                </div> 
+                <div class="rain">
+                    <div class="drop-big"></div>
+                    <div class="drop-big"></div>
+                    <div class="drop-big"></div>
+                    <div class="drop-big"></div>
+                    <div class="drop-big"></div>
+                    <div class="drop-big"></div>
+                    <div class="drop-big"></div>
+                    <div class="drop-small drop-small1"></div>
+                    <div class="drop-small drop-small2"></div>
+                    <div class="drop-small drop-small3"></div>
+                    <div class="drop-small drop-small4"></div>
+                    <div class="drop-small drop-small5"></div>
+                    <div class="drop-small drop-small6"></div>
+                    <div class="drop-small drop-small7"></div>
+                    <div class="drop-medium drop-medium1"></div>
+                    <div class="drop-medium drop-medium2"></div>
+                    <div class="drop-medium drop-medium3"></div>
+                    <div class="drop-medium drop-medium4"></div>
+                    <div class="drop-medium drop-medium5"></div>
+                    <div class="drop-medium drop-medium6"></div>
+                    <div class="drop-medium drop-medium7"></div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="degree">12°</div>
+                <div class="weather-info">
+                    <div class="wind">Wind: E 7 km/h</div>
+                    <div class="humidity">Humidity: 87%</div>
+                </div>
+                <div class="date-wise">
+                    <div class="day">TUE <strong>21°/9°</strong></div>
+                    <div class="day">WED <strong>23°/10°</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

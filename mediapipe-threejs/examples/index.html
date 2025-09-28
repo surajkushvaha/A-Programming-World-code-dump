@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Capture X Pro</title>
+    <script src="../dist/bundle.browser.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        fieldset {
+            margin: 1em 0;
+        }
+
+        label {
+            display: block;
+            margin: 0.5em 0 0.2em;
+        }
+
+        input[type="number"],
+        input[type="color"],
+        input[type="checkbox"] {
+            width: 100%;
+            max-width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Motion Capture X Pro</h1>
+    <div>
+        <button id="addscene">Add Scene</button>
+        <button id="addcamera">Add Camera</button>
+        <button id="addlight">Add Light</button>
+
+
+        <ul id="scenes"></ul>
+
+        </ul>
+    </div>
+    <div id="scene"></div>
+    <script>
+        const main = new instance.Instance(document.querySelector('#scene'))
+        main.motionCaptureXPro.scene.updateSceneBackground('#00ff00')
+        main.motionCaptureXPro.cameraManager.addCamera('Perspective', {
+            fov: 75,
+            aspect: 1.77,
+            near: 0.1,
+            far: 1000,
+            zoom: 1,
+            upX: 0,
+            upY: 1,
+            upZ: 0,
+            posX: 0,
+            posY: 0,
+            posZ: 5,
+            rotX: 0,
+            rotY: 0,
+            rotZ: 0
+        })
+        console.log(main, 'main')
+    </script>
+</body>
+
+</html>

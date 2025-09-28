@@ -1,0 +1,57 @@
+<section
+    class="flex items-center justify-center h-screen bg-gradient-to-r from-blue-100 dark:from-blue-950 to-blue-700 dark:to-blue-700">
+    <div class="card form rounded-2xl shadow-2xl w-96 relative z-20">
+        <div *ngIf="isLoading()"
+            class="loader absolute top-[-5px] left-0 rounded-3xl w-full h-full -z-10 overflow-hidden">
+            <div class="animate-pulse w-full h-full bg-gradient-to-r from-blue-500 to-blue-700"></div>
+        </div>
+
+        <div class="w-full h-full p-12 bg-blue-100 rounded-2xl dark:bg-blue-950 z-10">
+            <div class="flex flex-col items-center">
+                <img src="https://placehold.co/50x50" alt="Logo" class="mb-4" width="50" height="50" />
+                <h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-50 mb-2">Welcome</h1>
+                <p class="text-gray-500 dark:text-gray-200 text-center mb-6">
+                    Please enter your {{ emailPhaseDone() ? 'password' : 'email' }} to continue
+                </p>
+            </div>
+
+            <form [formGroup]="form" class="flex flex-col gap-6" (ngSubmit)="submit()">
+                <div class="flex flex-col gap-2">
+                    <label [for]="emailPhaseDone() ? 'userPassword' : 'userEmail'" class="text-sm font-medium mb-2"
+                        [ngClass]="{
+              'text-gray-700 dark:text-gray-200': !error(),
+              'text-red-800': error()
+            }">
+                        {{ emailPhaseDone() ? 'Password' : 'Email' }}
+                    </label>
+                    <input [id]="emailPhaseDone() ? 'userPassword' : 'userEmail'"
+                        [type]="emailPhaseDone() ? 'password' : 'email'"
+                        [placeholder]="emailPhaseDone() ? 'Enter Your Password' : 'Enter Your Email'"
+                        class="focus:ring-2 focus:ring-blue-500 ring-1 ring-blue-200 focus:outline-0 rounded w-full py-2 px-4 transition-all duration-300 ease-in-out"
+                        [ngClass]="{ 'ring-red-800': error() }"
+                        formControlName="{{ emailPhaseDone() ? 'password' : 'email' }}" autocomplete="email"
+                        autocorrect="off"  required/>
+
+                    <!-- Error Message -->
+                    <div *ngIf="error()" class="text-red-800 text-sm mt-1">
+                        {{ error() }}
+                    </div>
+
+                    <!-- otp available // 2fa available? -->
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <button type="button" (click)="navigate()"
+                        class="rounded text-blue-700 dark:text-blue-100 px-2 py-1 cursor-pointer max-w-3xs hover:underline transition-all duration-300 ease-in-out">
+                        {{ emailPhaseDone() ? 'Forgot Password' : 'Create Account' }}
+                    </button>
+
+                    <button type="submit" [disabled]="isLoading() || form.invalid"
+                        class="rounded shadow bg-blue-700 text-blue-100 px-4 py-1 cursor-pointer w-[100px] hover:bg-blue-800 dark:hover:bg-blue-600 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ emailPhaseDone() ? 'Submit' : 'Next' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

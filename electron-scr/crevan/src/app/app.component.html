@@ -1,0 +1,29 @@
+<div id="chrome-version"></div>
+<div id="node-version"></div>
+<div id="electron-version"></div>
+
+<button (click)="closeWindow()">Close</button>
+
+<button id="startButton" class="button" (click)="startVideo()">Start</button>
+<!-- <button id="stopButton" class="button" (click)="stopVideo()">Stop</button> -->
+<video width="320" height="240" autoplay #video></video>
+
+<!-- capture-settings.component.html -->
+<div>
+    <h2>Recording Settings</h2>
+
+    <label for="videoSource">Video Source</label>
+    <select id="videoSource" [(ngModel)]="videoSource">
+        <option value="screen">Screen</option>
+        <option value="camera">Camera</option>
+    </select>
+
+    <label for="audioSource">Audio Source</label>
+    <select id="audioSource" [(ngModel)]="audioSource">
+        <option value="microphone">Microphone</option>
+    </select>
+
+    <!-- <button (click)="onStartRecording()">Start Recording</button> -->
+    <!-- <button (click)="onStopRecording()">Stop Recording</button> -->
+</div>
+<router-outlet></router-outlet>

@@ -1,0 +1,1 @@
+import{a as m}from"./chunk-AXTMQE7R.js";import{d as n}from"./chunk-3STMZAST.js";import"./chunk-W2AL7ZXE.js";import{Ca as e,p as t,qa as i,u as r}from"./chunk-2WC3P6WL.js";var C=(()=>{class o{static{this.\u0275fac=function(p){return new(p||o)}}static{this.\u0275mod=r({type:o})}static{this.\u0275inj=t({imports:[i,m,e.forChild([]),n]})}}return o})();export{C as AuthModule};

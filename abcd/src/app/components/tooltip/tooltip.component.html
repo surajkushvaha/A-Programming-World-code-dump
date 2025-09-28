@@ -1,0 +1,9 @@
+<section class="tooltip" role="tooltip" [attr.aria-label]="text">
+    <ng-container *ngTemplateOutlet="tooltipContent; context: { text: text }"></ng-container>
+
+    <ng-template #tooltipContent let-text="text">
+        <div class="tooltip-content">
+            {{ text }}
+        </div>
+    </ng-template>
+</section>

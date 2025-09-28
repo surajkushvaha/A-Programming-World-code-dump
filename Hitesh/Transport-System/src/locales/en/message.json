@@ -1,0 +1,14 @@
+{
+  "welcome_back": "Welcome Back",
+  "signup": "Signup",
+  "logout": "Logout",
+  "loading": "Loading",
+  "dashboard": "Dashboard",
+  "transport_invoice_management_system": "Transport Invoice Management System",
+  "e_form_master": "E-Form Master",
+  "report": "Report",
+  "terms_&_condition": "Terms & Condition",
+  "are_you_sure": "Are you sure?",
+  "delete_confirmation_msg": "You want to delete this record.",
+  "you_have_accepted": "You have successfully deleted this record."
+}

@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="form-container">
+    <div class="pic2"></div>
+    <img
+      src="https://store-images.s-microsoft.com/image/apps.28471.14139628370441750.28b315c6-e587-4ac5-8b42-4388ed4a2f09.d5ba0d3b-63ca-4d9d-ba00-47fcfa6b02e1"
+      alt=""
+    />
+    <h1>Log in To Continue</h1>
+    <form [formGroup]="signInForm" class="form" (ngSubmit)="signIn()">
+      <div class="inp">
+        <input type="email" name="email" formControlName="email" />
+        <label for="email">Email</label>
+      </div>
+      <div class="inp">
+        <input type="password" name="password" formControlName="password" />
+        <label for="password">Password</label>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div style="display: flex"><a href="">Forgot Password? - Support</a></div>
+    <a onclick="myFunction()" href="#">Dont have a account? Sign up</a>
+  </div>
+  <div class="pic"></div>
+</div>

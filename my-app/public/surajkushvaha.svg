@@ -1,0 +1,38 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1000 100"
+  width="1000"
+  height="100"
+>
+  <style>
+    .frame {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 600;
+      fill: url(#gradient);
+      opacity: 0;
+      animation: show 1s ease-in-out forwards;
+    }
+
+    @keyframes show {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00ADB5"/>
+      <stop offset="100%" stop-color="#3F51B5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frames appear one at a time -->
+  <g transform="translate(20, 65)">
+    <text class="frame" x="0" y="0" style="animation-delay: 0s">&lt;</text>
+    <text class="frame" x="0" y="0" style="animation-delay: 3s">SK</text>
+    <text class="frame" x="0" y="0" style="animation-delay: 4.5s">Suraj Kushvaha</text>
+    <text class="frame" x="0" y="0" style="animation-delay: 1.5s">/</text>
+    <text class="frame" x="0" y="0" style="animation-delay: 0.3s">&gt;</text>
+  </g>
+</svg>

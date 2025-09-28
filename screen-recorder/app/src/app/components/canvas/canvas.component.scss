@@ -1,0 +1,33 @@
+.canvas {
+  flex: 1;
+  display: flex;
+
+  .combined-preview {
+    flex: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-white);
+    margin: 20px;
+    min-width: 400px;
+    min-height: 300px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    position: relative;
+
+    #canvas-item{
+      
+    }
+  }
+
+    #parentContainer {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+}
+
+
+.hide {
+    display: none;
+}

@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "mode": "dark",
+  "color": "rose",
+  "enableAI": false,
+  "openAIKey": "",
+  "developedBy": "Suraj Kushvaha",
+  "apps": [],
+  "workflows": [],
+  "appDataDir": "",
+  "appDataPath": ""
+}

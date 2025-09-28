@@ -1,0 +1,34 @@
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+tr {
+    width: 100%;
+}
+
+th,
+td {
+    border: 1px solid var(--color-border-secondary);
+    padding: var(--spacing-sm);
+    outline: none;
+}
+
+.cdk-drag-preview {
+    all: revert;
+    border: none;
+    box-sizing: border-box;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--color-border-secondary);
+    color: var(--color-text-primary);
+    outline: none;
+}
+
+.cdk-drag-placeholder {
+    opacity: 0;
+}
+
+.cdk-drag-animating {
+    transition: transform var(--animation-duration-normal) cubic-bezier(0, 0, 0.2, 1);
+}

@@ -1,0 +1,33 @@
+<div class="relative overflow-hidden bg-[var(--secondary-color)] pt-16 pb-32 space-y-24">
+
+    @for (item of data; track $index) {
+    <div class="relative">
+        <div class="lg:mx-auto lg:grid lg:max-w-7xl lg:grid-flow-col-dense lg:grid-cols-2 lg:gap-24 lg:px-8 ">
+            <div class="mx-auto max-w-xl px-6 lg:mx-0 lg:max-w-none lg:py-16 lg:px-0"
+                [ngClass]="{'lg:col-start-2': item.reverse}">
+                <div class="mt-6">
+                    <h2 class="text-3xl font-bold tracking-tight text-[var(--primary-text)]">
+                        {{item.title}}:
+                    </h2>
+                    <p class="mt-4 text-lg text-primary" [appReadMore]="5" [innerHTML]="item.description | safeHtml">
+                    </p>
+
+                    <div *ngIf="item.btn" class="mt-6">
+                        <a class="inline-flex rounded-lg bg-[var(--primary-color)] px-4 py-1.5 text-base font-semibold leading-7 text-[var(--secondary-text)] shadow-sm ring-1 ring-[var(--primary-color)] hover:bg-[var(--primary-color)] hover:ring-[var(--primary-color)]"
+                            [href]="item.btnUrl">
+                            {{item.btnName}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 sm:mt-16 lg:mt-0">
+                <div class="-ml-48 pr-6 md:-ml-16  lg:m-0  max-w-[500px] max-h-[500px] lg:px-0">
+                    <img [alt]="item.imageAlt" loading="lazy" class="w-full h-full rounded-xl"
+                        [ngClass]="{'shadow-xl ring-1 ring-black ring-opacity-5': item.shadow}"
+                        style="color:transparent" [src]="item.image">
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

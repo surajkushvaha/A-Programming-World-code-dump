@@ -1,0 +1,20 @@
+<div id="sidebar" [class]="{'closed': !isSidebarOpen()}">
+    <nav class="sidebar-nav">
+        <h1 class="sidebar-title"><a href="/"><span class="iconoir-headset"></span>Muziksuno</a></h1>
+        <ul>
+            @for (item of sidebar; track $index) {
+            <a routerLink="{{item.route}}">
+                <li class="{{item.route == currentRoute() ? 'active' : ''}}">
+                    <i class="{{item.icon}}"></i>
+                    <span>{{item.title}}</span>
+                </li>
+            </a>
+            }
+        </ul>
+    </nav>
+</div>
+<div [class]="{'menu-btn':true, 'closed': !isSidebarOpen()}">
+    <button (click)="toggleSidebar()">
+        <i [class]="isSidebarOpen() ? 'iconoir-nav-arrow-left' : 'iconoir-nav-arrow-right'"></i>
+    </button>
+</div>

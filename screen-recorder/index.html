@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
+    <title>Master Screen Recorder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="canvas">
+            <div class="combined-preview">
+                <div id="canvas-item">
+                </div>
+                <div class="preview-title">Preview</div>
+            </div>
+            <div class="side-previews">
+                <div class="camera-preview">
+                    <video id="camera"></video>
+                </div>
+                <div class="screen-preview">
+                    <video id="screen"></video>
+                </div>
+                <div class="audio-preview">
+                    <audio id="microphone"></audio>
+                </div>
+            </div>
+        </div>
+        <div class="control">
+
+            <div class="control-bar">
+                <button class="control-btn fa-solid fa-record-vinyl" title="Start/Stop" id="record-stop-btn"></button>
+                <button class="control-btn fa-solid fa-pause" title="Pause/Resume" id="play-pause-btn"></button>
+                <button class="control-btn fa-solid fa-floppy-disk" title="New/Save"></button>
+                <button class="control-btn fa-solid fa-microphone" title="Mic On/Off"
+                    id="microphone-btn"></button>
+                <button class="control-btn fa-solid fa-video" title="Camera On/Off" id="camera-btn"></button>
+                <button class="control-btn fa-solid fa-laptop-medical" title="Screen On/Off" id="screen-btn"></button>
+                <button class="settings-btn fa-solid fa-gear" title="Settings" id="settings-btn"></button>
+            </div>
+        </div>
+    </div>
+    <div class="modal hide" id="setting-modal">
+        <div class="modal-container">
+            <header class="header">
+                <div class="title">Master Screen Recording</div>
+                <div class="fas fa-xmark" id="modal-close"></div>
+            </header>
+            <div class="modal-sidebar">
+                <div class="sidebar-list">
+                    <div>Prefrences</div>
+                    <div>History</div>
+                    <div>Settings</div>
+                    <div>Permissions</div>
+                    <div>About</div>
+                </div>
+                <div class="list-contains"></div>
+            </div>
+        </div>
+    </div>
+    <script src="./resizable.js"></script>
+    <script src="./screen.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
+<!-- 
+Feature
+    camera on/off
+    screen on/off
+    mic on/off
+    pause/resume
+    start/stop
+    - after stop - new/save
+
+Setting
+
+    video 
+        - options contraints given by browser to access
+        - resolution
+        - framerate
+        - device 
+    audio
+        - options contraints given by browser to access
+        - device
+        - system audio
+    screen capture
+        - options contraints given by browser to access
+        - resolution
+        - framerate
+        - device
+        - system audio
+    Recording
+        - record in landscape mode
+        - record in portrait mode
+        - record video audio and screen sepreately
+        - record combined 
+        - record combined and seprate both
+
+History
+    - all recorded video
+    - all recorded audio
+    - all recorded screen
+    - all recorded combined
+    - all recorded combined and seprate both
+    - can be played , delete or save to device  -->

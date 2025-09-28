@@ -1,0 +1,9 @@
+<section class="root-container">
+    <app-sidebar (sidebarClosed)="toggleMenu($event)"></app-sidebar>
+    <main class="main-content" [ngClass]="{'menu-closed': isMenuClosed}">
+        <app-navbar [isMenuClosed]="isMenuClosed"></app-navbar>
+        <section class="content" [ngClass]="{'menu-closed': isMenuClosed}">
+            <router-outlet></router-outlet>
+        </section>
+    </main>
+</section>

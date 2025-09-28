@@ -1,0 +1,44 @@
+<footer class="w-full bg-[var(--secondary-color)]">
+    <div class="mx-auto  px-4 sm:px-6 lg:px-8">
+        <div
+            class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-8 py-10 max-sm:max-w-sm max-sm:mx-auto gap-y-8">
+            <div class="col-span-full mb-10 lg:col-span-2 lg:mb-0">
+                <a href="/" class="flex justify-center lg:justify-start max-w-[300px]">
+                    <img [src]="appConstants.FOOTER_LOGO" [alt]="appConstants.BRAND_NAME">
+                </a>
+                <p class="py-8 text-sm text-gray-500 lg:max-w-xs text-center lg:text-left">
+                    {{appConstants.FOOTER.description}}</p>
+                <a [href]="appConstants.FOOTER.btnUrl"
+                    class="py-2.5 px-5 h-9 block w-fit bg-[var(--primary-color)] rounded-full shadow-sm text-xs text-[var(--secondary-text)] mx-auto transition-all  duration-500 hover:bg-transparent hover:outline-[var(--primary-color)] hover:outline-2 hover:outline hover:text-[var(--primary-color)] lg:mx-0">
+                    {{appConstants.FOOTER.btnName}}
+                </a>
+            </div>
+
+            @for (item of appConstants.FOOTER.menus; track $index) {
+            <div class="lg:mx-auto text-left ">
+                <h4 class="text-lg text-[var(--primary-color)] font-medium mb-7">{{item.title}}</h4>
+                <ul class="text-sm  transition-all duration-500">
+                    @for (subItem of item.items; track $index) {
+                    <li [ngClass]="{'mb-6': $index != item.items.length - 1}"><a [href]="subItem.url"
+                            class="text-gray-600 hover:text-gray-900">{{subItem.title}}</a></li>
+                    }
+                </ul>
+            </div>
+            }
+        </div>
+        <div class="py-7 border-t border-gray-200">
+            <div class="flex items-center justify-center flex-col lg:justify-between lg:flex-row">
+                <span class="text-sm text-gray-500 ">©<a href="/">{{appConstants.BRAND_NAME}}</a>
+                    {{appConstants.FOOTER.currentYear + appConstants.FOOTER.copyright}}</span>
+                <div class="flex mt-4 space-x-4 sm:justify-center lg:mt-0 ">
+                    @for (item of appConstants.FOOTER.socials; track $index) {
+                    <a [href]="item.url" class="flex justify-center items-center">
+                        <mat-icon [ngStyle]="{'color': 'var(--primary-color)'}" [svgIcon]="item.icon"
+                            aria-hidden="false" [ariaLabel]="item.title"></mat-icon>
+                    </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

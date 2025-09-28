@@ -1,0 +1,43 @@
+<p>home works!</p>
+<button [appOverlay]="SidebarComponent" [mode]="'modal'" [data]="{ title: 'My Modal Title' }">
+    Open Modal
+</button>
+<section class="navbar">
+    <nav class="nav">
+        <div class="right-menu">
+            <button class="userProfile iconoir-user-circle" [attr.aria-label]="'User Profile'">
+            </button>
+        </div>
+    </nav>
+</section>
+
+<button [appOverlay]="dropdownMenu" [mode]="'dropdown'" [data]="{ items: ['Profile', 'Settings', 'Logout'] }">
+    Open Dropdown
+</button>
+
+<ng-template #dropdownMenu let-items="items">
+    <ul>
+        <li *ngFor="let item of items" tabindex="0">{{ item }}</li>
+    </ul>
+</ng-template>
+
+<span [appOverlay]="TooltipComponent" [mode]="'tooltip'" [data]="{ text: 'Tooltip info here' }">
+    Hover me
+</span>
+
+<div [appOverlay]="ContextmenuComponent" [mode]="'contextmenu'"
+    [data]="{ menuItems: menuItems, maxLevel: 3, maxItems: 15 }" style="border: 1px solid black; padding: 20px;">
+    Right click here
+</div>
+
+<div class="parent-wrapper">
+    <app-listing [items]="users" [itemTemplate]="userCard"></app-listing>
+
+    <ng-template #userCard let-user>
+        <div class="card">
+            <h3>{{ user.name }}</h3>
+            <p>{{ user.email }}</p>
+            <button>Edit</button>
+        </div>
+    </ng-template>
+</div>

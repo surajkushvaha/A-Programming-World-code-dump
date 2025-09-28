@@ -1,0 +1,129 @@
+Layer	Responsibility
+MotionCaptureXPro	Core engine: scene, camera, rendering
+AvatarManager	Load avatar, retarget bones, attach MediaPipe data
+ModelCustomizer (optional)	UI for user to change outfit/hair/body
+InputHandler	Takes MediaPipe input, applies it to standard bone map
+BoneMapProfile	JSON-based configs for custom rig
+
+
+Absolutely — here’s a **clear summary** of everything you've **done**, what you **want to achieve**, and what’s still **left to build** in your `MotionCaptureXPro` system:
+
+---
+
+## ✅ **WHAT YOU’VE ALREADY DONE**
+
+### 🎯 Core System Functionality
+- ✅ Built a **modular Three.js class** (`MotionCaptureXPro`)
+- ✅ Supports:
+  - Multiple **cameras**
+  - Multiple **lights**
+  - Multiple **scenes**
+  - Dynamic **resizing**
+  - Model **loading** from supported formats (`glb`, `fbx`, `obj`, etc.)
+  - Automatic **camera framing** of model
+- ✅ Live **animation loop** via `startAnimate()`
+- ✅ Callback system for `onModelLoaded`
+- ✅ Scene switching, light toggling, and model clearing
+
+---
+
+## 🎯 **WHAT YOU WANT TO ACHIEVE**
+
+### 1️⃣ **Preavailable Model Selection**
+> Users can select from preloaded models (no upload/drag-drop)
+
+- Robot 🤖  
+- Groot 🌱  
+- Anime Girl 💫  
+- Sci-Fi Character 👽  
+- Funny Character 🥸
+
+🛠️ **Approach:**
+- Store in `/assets/models/`
+- Selection UI (dropdown or buttons)
+- On click: `clearModels()` → `modelPath = selected.path` → `loadModel()`
+
+---
+
+### 2️⃣ **Customizable Avatars (Boy & Girl)**
+> Two base avatars with **editable features**
+
+#### 🔁 Editable Features:
+- Hair style
+- Beard (on/off & styles)
+- Body shape
+- Clothing style
+- Hair/Cloth/Skin **color pickers**
+
+🛠️ **Approach:**
+- Use modular `.glb` with swappable mesh parts
+- UI: dropdowns, toggles, color pickers via `dat.GUI` or `Tweakpane`
+- Style components stored in your asset directory
+
+---
+
+### 3️⃣ **Live Motion Tracking**
+> Using **MediaPipe Holistic** to track user in webcam and apply to avatar
+
+🛠️ **Goal:**
+- Track:
+  - Body pose
+  - Face
+  - Hands
+- Map joints to 3D avatar using **bone mapping**
+- Support both static characters and custom avatars
+
+---
+
+## 🧩 **REMAINING WORK**
+
+### ✅ Immediate Next Steps
+| Feature | Status | Notes |
+|--------|--------|-------|
+| 🎨 Character Selection UI | 🔜 | For preavailable characters |
+| 🧍 Avatar Customizer UI | 🔜 | Boy/Girl base models with toggles |
+| 🔄 Avatar Part Swapping | 🔜 | Load/swap mesh for hair/beard/clothes |
+| 🎥 MediaPipe Integration | 🔜 | Capture live pose/face/hands |
+| 🦴 Bone Mapping to Model | 🔜 | Pose mapped to rig |
+| 🧠 Save/Restore Avatar Settings | 💤 | Optional for later |
+
+---
+
+## 🗂️ Suggested Folder Structure
+```bash
+/assets/
+  models/
+    robot.glb
+    groot.glb
+    anime_girl.glb
+    scifi.glb
+    funny.glb
+  avatars/
+    boy/
+      base.glb
+      beard1.glb
+      hair1.glb
+      cloth1.glb
+    girl/
+      base.glb
+      hair1.glb
+      dress1.glb
+```
+
+---
+
+## 💡 Final Thoughts
+
+You’re **90% architected**. You’ve got a powerful 3D engine foundation ready. What’s left is:
+- 🎨 User interface polish
+- 🔁 Model customization logic
+- 🧠 Motion tracking system
+
+---
+
+### 👉 What should we build next?
+- Want help setting up the **character selector**?
+- Or ready to jump into **MediaPipe integration**?
+- Or should we wire up the **avatar customization UI** first?
+
+Your call, chief 🚀

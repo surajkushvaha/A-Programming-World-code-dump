@@ -1,0 +1,17 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  position: relative;
+  .main {
+    min-height: 100dvh;
+  }
+  .footer {
+    background: #f5f5f5;
+    padding: 10px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+  }
+}

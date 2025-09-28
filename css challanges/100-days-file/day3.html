@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.5s;
+            animation-delay: 0s;
+            animation-timing-function: linear;
+        }
+
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 2px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: #000;
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .circle {
+            background-color: white;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: none;
+            outline: none;
+        }
+
+        .sky {
+            background-color: #7DDFFC;
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: sky-color 24s linear infinite;
+            z-index: 0;
+        }
+
+        .mountain {
+            position: absolute;
+            top: 82px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 75px;
+        }
+
+        .mountain-left {
+            background-color: black;
+            clip-path: polygon(60% 25%, 60% 100%, 0% 100%);
+            /* point(x,y) */
+            animation: mountain-left-color 24s linear infinite;
+        }
+
+        .mountain-right {
+            background-color: green;
+            clip-path: polygon(60% 25%, 100% 100%, 60% 100%);
+            /* point(x,y) */
+            animation: mountain-right-color 24s linear infinite;
+        }
+
+        .sun {
+            background-color: yellow;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            position: absolute;
+            top: 85px;
+            left: 0px;
+            animation: sun-path 24s linear infinite;
+        }
+
+        .moon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            top: 85px;
+            left: 170px;
+            position: absolute;
+            background-color: white;
+            animation: moon-path 24s linear infinite;
+        }
+
+        .ground {
+            position: absolute;
+            background-color: #F0DE75;
+            width: 200px;
+            height: 82px;
+            bottom: 0;
+            animation: ground-color 24s linear infinite;
+        }
+
+        .shadow {
+            position: absolute;
+            background-color: black;
+            width: 200px;
+            height: 62px;
+            top: 150px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 75%);
+            animation: shadow-path 24s linear infinite;
+        }
+        @keyframes shadow-path {
+            0% {
+                clip-path: polygon(25% 0%, 75% 0%, 100% 0%);
+            }
+
+            10% {
+                clip-path: polygon(25% 0%, 75% 0%, 75% 25%);
+            }
+            
+            20%{
+                clip-path: polygon(25% 0%, 75% 0%, 25% 75%);
+            }
+
+            30% {
+                clip-path: polygon(25% 0%, 75% 0%,0% 100%);
+            }
+
+            40% {
+                clip-path: polygon(25% 0%, 75% 0%,0% 100%);
+            }
+            50% {
+                clip-path: polygon(25% 0%, 75% 0%, 0% 0%);
+            }
+
+            60% {
+                clip-path: polygon(25% 0%, 75% 0%, 75% 25%);
+                opacity: 0;
+            }
+            
+            70%{
+                clip-path: polygon(25% 0%, 75% 0%, 25% 75%);
+                opacity: 1;
+            }
+
+            80% {
+                clip-path: polygon(25% 0%, 75% 0%,0% 100%);
+            }
+
+            90% {
+                clip-path: polygon(25% 0%, 75% 0%,0% 100%);
+            }
+            100%{
+                clip-path: polygon(25% 0%, 75% 0%,0% 0%);
+            }
+        }
+        @keyframes moon-path {
+            0% {
+                opacity: 0;
+            }
+
+            25% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            75% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+        @keyframes sun-path {
+            0% {
+                opacity: 1;
+            }
+
+            25% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            75% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes sky-color {
+            0% {
+                background-color: #1b1823;
+                rotate: 0;
+            }
+
+            25% {
+                background-color: #7DDFFC;
+                rotate: 90deg;
+            }
+
+            50% {
+                background-color: #1b1823;
+                rotate: 180deg;
+            }
+
+            75% {
+                background-color: #1b1823;
+                rotate: 270deg;
+            }
+
+            100% {
+                background-color: #1b1823;
+                rotate: 360deg;
+            }
+        }
+        @keyframes ground-color {
+            0% {
+                background-color: #342e0d;
+            }
+
+            25% {
+                background-color: #F0DE75;
+            }
+
+            50% {
+                background-color: #342e0d;
+            }
+
+            75% {
+                background-color: #342e0d;
+            }
+
+            100% {
+                background-color: #342e0d;
+            }
+        }
+
+        @keyframes mountain-left-color {
+            0% {
+                background-color: black;
+            }
+
+            25% {
+                background-color: yellow;
+            }
+
+            50% {
+                background-color: black;
+            }
+
+            75% {
+                background-color: white;
+            }
+
+            100% {
+                background-color: black;
+            }
+        }
+
+        @keyframes mountain-right-color {
+            0% {
+                background-color: gray;
+            }
+
+            25% {
+                background-color: gray;
+            }
+
+            50% {
+                background-color: yellow;
+            }
+
+            60%{
+                background-color:  black;
+            }
+
+            75% {
+                background-color: white;
+            }
+
+            100% {
+                background-color: gray;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="center">
+            <div class="circle">
+                <div class="sky">
+                    <div class="sun"></div>
+                    <div class="moon"></div>
+                </div>
+                <div class="ground"></div>
+                <div class="mountain mountain-left"></div>
+                <div class="mountain mountain-right"></div>
+                <div class="shadow"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

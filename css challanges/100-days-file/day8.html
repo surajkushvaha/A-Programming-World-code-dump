@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100 Day Challenge - Day 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.5s;
+        }
+
+        .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            border-radius: 2px;
+            box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: -webkit-linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            background: linear-gradient(bottom left, #43389F 0%, #4ec6ca 100%);
+            color: #333;
+            font-family: "Open Sans", Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .center {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .circle-main {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .circle {
+            position: relative;
+            animation: rotate 5s linear 0s infinite;
+            /* Ensure proper positioning for absolute children */
+        }
+
+        .circle::before {
+            content: '';
+            position: absolute;
+            /* top: 50%;
+            left: 50%; */
+            /* transform: translate(-50%, -50%); */
+            background-color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            /* filter: blur(2px); */
+        }
+
+        .circle:nth-child(1)::before {
+            transform-origin: center;
+            transform: translate3d(-40px, 0, 0);
+        }
+
+        .circle:nth-child(2)::before {
+            transform-origin: center;
+            transform: translate3d(-40px, -40px, 0);
+        }
+
+        .circle:nth-child(3)::before {
+            transform-origin: center;
+            transform: translate3d(-50px, 0, 0);
+        }
+
+        .circle:nth-child(4)::before {
+            transform-origin: center;
+            transform: translate3d(20px, 0, 0);
+        }
+        .circle:nth-child(4)::before {
+            transform-origin: center;
+            transform: translate3d(0, 10px, 0);
+        }
+        .circle:nth-child(5)::before {
+            transform-origin: center;
+            transform: translate3d(0, -50px, 0);
+        }
+        .circle:nth-child(6)::before {
+            transform-origin: center;
+            transform: translate3d(0, -10px, 0);
+        }
+        .circle:nth-child(7)::before {
+            transform-origin: center;
+            transform: translate3d(0, -20px, 0);
+        }
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) translate3d(0, 0, 0);
+            }
+
+            100% {
+                transform: rotate(360deg) translate3d(0, 0, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="frame">
+        <div class="center">
+            <div class="circle-main"></div>
+            <div class="circle-container">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

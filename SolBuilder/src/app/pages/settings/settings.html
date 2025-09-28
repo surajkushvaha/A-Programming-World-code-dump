@@ -1,0 +1,53 @@
+<section id="Settings" class="settings-section" aria-labelledby="settings-title">
+  <h2 id="settings-title">⚙ Settings</h2>
+  <p>Manage your application settings here.</p>
+
+  <div class="settings-list">
+
+    <div class="setting-item">
+      <label for="dark-mode">Dark Mode</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="dark-mode" name="dark-mode" #darkModeToggle
+          (change)="onModeChange(darkModeToggle.checked ? 'dark' : 'light')" [checked]="selectedMode() === 'dark'">
+        <span class="slider"></span>
+      </div>
+    </div>
+
+    <fieldset class="color-theme">
+      <legend>Color Theme</legend>
+      <div class="color-options">
+        @for (item of themes; track $index) {
+        <label [for]="item.value + '-theme'" [style]="{
+                    'background-color': item.color,
+                  }"><span>{{item.label}}</span>
+          <input type="radio" name="color-theme" [value]="item.value" [id]="item.value + '-theme'"
+            (change)="onColorChange(item.value)" [checked]="selectedColor() == item.value">
+        </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="setting-item">
+      <label for="enableAIFeature">Enable AI Feature</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="enableAIFeature" name="enableAIFeature" (change)="onEnableAIFeatureChange($event)"
+          [checked]="enableAIFeature()">
+        <span class="slider"></span>
+      </div>
+    </div>
+
+    @if (enableAIFeature()) {
+    <div class="setting-item">
+      <div>
+        <label for="openAIkey">Open AI Key</label>
+      </div>
+      <div class="input-group">
+        <input type="text" id="openAIkey" name="openAIkey" placeholder="Enter your Open AI API key"
+          (blur)="setOpenAIKey($event)" [value]="openAIKey().trim()" />
+        <button (click)="onOpenAIKeyChange(openAIKey())">Save</button>
+      </div>
+    </div>
+    }
+
+  </div>
+</section>
