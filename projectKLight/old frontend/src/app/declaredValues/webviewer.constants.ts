@@ -72,5 +72,5 @@ export const supportedMediaFormats ={
     ]
 }
 export const  supportedDocumentFormat = {
-    
+
 }

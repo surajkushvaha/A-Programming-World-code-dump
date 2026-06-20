@@ -31,7 +31,7 @@ export class OcrService {
   public confirmationListUpdated = new BehaviorSubject(true);
   private confirmationModal = new Subject();
   public confirmationModal$ = this.confirmationModal.asObservable();
-  
+
 
   private file: Subject<any> = new Subject();
   public file$ = this.file.asObservable();
@@ -52,7 +52,7 @@ export class OcrService {
   private spaceTypeId: string;
 
 
-  
+
   //split exclusive
   public thumbnailSkeletons = Array(3);
   public currentAnnotation:Core.Annotations.Annotation;
@@ -265,9 +265,9 @@ export class OcrService {
       fileData.isConfirmed = item.isConfirmed;
       fileData.isInProgress = item.isInProgress;
       fileData.index = index;
-      const previousItem = previousUnConfirmedList.find(prevItem => prevItem.fileName === fileData.fileName); 
+      const previousItem = previousUnConfirmedList.find(prevItem => prevItem.fileName === fileData.fileName);
       fileData.isChecked = previousItem ? previousItem.isChecked :  item.isChecked || false;
-    
+
       if (fileData.isConfirmed) {
         this.confirmedList.push(fileData);
       } else {
@@ -439,7 +439,7 @@ export class OcrService {
     let params = {
       currentPageNo: 1,
       recordStartFrom: 0,
-      action_id: AppConstant.PROJECT_LISTING_ACTION,
+      action_id: AppConstant.LISTING_ACTION,
       controller: ApiConstant.LISTING_CONTROLLER,
       recordBatchSize: 10,
       isFavorite: 0,
@@ -699,7 +699,7 @@ export class OcrService {
     await this.getSplitPDF(mappedGroupData);
   }
 
-  
+
   private isInSequence(arr) {
     let flag = true;
     for (let i = 0; i < arr.length - 1; i++) {
@@ -727,7 +727,7 @@ export class OcrService {
         _dcId: this.fileItems.dcId,
         success: (response) => {
           if(!response.body)  resolve([]);
-          resolve(response.body.allAttributesList);        
+          resolve(response.body.allAttributesList);
         },
         error: (err) => {
           this.util.notification.error({
