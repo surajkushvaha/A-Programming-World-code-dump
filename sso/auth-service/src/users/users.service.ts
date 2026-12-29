@@ -1,9 +1,9 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CheckUserEmailDTO, SignupDTO } from 'src/auth/auth.dto';
-import * as bcrypt from 'bcrypt';
-import { User } from 'src/entity/user.entity';
+import { CheckUserEmailDTO, SignupDTO } from '../auth/auth.dto';
+import bcrypt from 'bcrypt';
+import { User } from '../entity/user.entity';
 
 @Injectable()
 export class UsersService {

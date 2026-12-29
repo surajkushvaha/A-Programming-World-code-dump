@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule, Location } from '@angular/common';
 import { APP_CONSTANTS } from '../../../app.constants';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-header',
   standalone: true,
   imports: [CommonModule],

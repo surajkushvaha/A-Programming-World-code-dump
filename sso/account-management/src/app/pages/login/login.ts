@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { API_CONSTANTS } from '../../constants/api.constants';
 import { environment } from '../../../environments/environment';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-login',
     imports: [CommonModule, ReactiveFormsModule],
     providers: [APIService],

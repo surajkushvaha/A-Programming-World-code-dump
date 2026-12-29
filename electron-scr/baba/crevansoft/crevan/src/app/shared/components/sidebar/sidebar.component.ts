@@ -1,7 +1,8 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ISideMenu } from '../../../../interfaces/sidemenu.interfaces';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar',
   standalone: false,
 

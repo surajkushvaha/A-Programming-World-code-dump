@@ -5,7 +5,7 @@ import { allApiWithHeaderToken } from "@api/api";
 
 // external libraries
 import { useFormik } from "formik";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 
 const EForm = () => {

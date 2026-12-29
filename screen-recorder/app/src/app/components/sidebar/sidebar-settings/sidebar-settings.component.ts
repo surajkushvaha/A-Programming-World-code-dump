@@ -1,9 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MediaHandlerService } from '../../../services/media-handler.service';
 import { APP_CONSTANT } from '../../../constants/app.constant';
 import { CommonModule } from '@angular/common';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar-settings',
   standalone: true,
   imports: [CommonModule],

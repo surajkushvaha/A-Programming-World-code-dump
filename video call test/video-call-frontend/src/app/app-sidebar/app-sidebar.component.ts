@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppChatComponent } from "../app-chat/app-chat.component";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-app-sidebar',
   standalone: true,
   imports: [AppChatComponent],

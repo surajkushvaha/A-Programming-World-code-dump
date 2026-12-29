@@ -1,5 +1,5 @@
 import { MediaHandlerService } from './../../services/media-handler.service';
-import { Component, ElementRef, ViewChild, AfterViewInit, Renderer2, viewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, Renderer2, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import createResizableDraggableDiv from '../../helpers/resizable-div';
 interface Layers{
   name: string;
@@ -8,6 +8,7 @@ interface Layers{
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-canvas',
   standalone: true,
   imports: [],

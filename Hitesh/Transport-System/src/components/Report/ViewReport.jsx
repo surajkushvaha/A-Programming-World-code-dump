@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'; 
 import { QRCodeSVG } from 'qrcode.react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { allApiWithHeaderToken } from "@api/api";
 import Logo from './logo.jpg';
 
@@ -75,7 +75,7 @@ const ViewReport = () => {
                             <table border="0" cellSpacing="0" cellPadding="0">
                                 <tr>
                                     <td style={{border:"none"}}>
-                                        <QRCodeSVG value={`${process.env.REACT_APP_API_END_POINT}view-report/pdf/${id}`} width="100%" height="100%" />
+                                        <QRCodeSVG value={`${import.meta.env.REACT_APP_API_END_POINT}view-report/pdf/${id}`} width="100%" height="100%" />
                                         <div style={{textAlign: "center"}} className='uppercase tracking-wide text-[#A9A9A9] font-[700] text-[18px]'>{captcha}</div>
                                     </td>
                                 </tr>

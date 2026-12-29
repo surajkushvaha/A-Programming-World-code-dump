@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ISideMenu } from '../../../interfaces/sidemenu.interfaces';
 import { sideMenu } from '../../../data/sidemenu.data';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-main',
   standalone: false,
 

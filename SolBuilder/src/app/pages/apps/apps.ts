@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Table, TableConfig, TableHeaderInstance } from "../../components/tables/table/table";
 import { AppCrud } from '../../services/app-crud';
 import { AppInstance } from '../../utility/store.interface';
@@ -7,6 +7,7 @@ import {Dialog, DialogRef, DIALOG_DATA, DialogModule,DialogConfig} from '@angula
 import { AppForm } from '../../components/app-form/app-form';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-apps',
   imports: [Table,MatIcon],
   templateUrl: './apps.html',

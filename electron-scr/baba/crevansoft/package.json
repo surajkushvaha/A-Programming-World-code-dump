@@ -22,21 +22,20 @@
   "license": "ISC",
   "devDependencies": {
     "7zip-bin": "^5.2.0",
+    "@types/node": "^24",
     "copyfiles": "^2.4.1",
-    "electron": "35.0.0",
-    "electron-builder": "26.0.10",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.7.3"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "@primeng/themes": "^19.1.2",
-    "electron-reloader": "^1.2.3",
+    "electron-reloader": "^2.0.0",
     "npm-run-all": "^4.1.5",
-    "primeng": "^19.1.2",
-    "ps-list": "^8.1.1",
-    "rimraf": "^6.0.1",
-    "sqlite3": "^5.1.7",
-    "tasklist": "^5.0.0"
+    "ps-list": "^9.0.0",
+    "rimraf": "^6.1.7",
+    "sqlite3": "^6.0.1",
+    "tasklist": "^6.0.0"
   },
   "build": {
     "generateUpdatesFilesForAllChannels": true,
@@ -61,5 +60,10 @@
       ]
     }
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "overrides": {
+    "minimatch": "^11.0.30",
+    "semver": "^7.8.6",
+    "tar": "^8.2.3"
+  }
 }

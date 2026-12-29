@@ -9,6 +9,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "colored-beautiful-logger": "^1.0.3"
+    "colored-beautiful-logger": "^2.0.2"
   }
 }

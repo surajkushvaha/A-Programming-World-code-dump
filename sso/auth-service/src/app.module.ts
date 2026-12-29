@@ -6,7 +6,7 @@ import { UsersModule } from './users/users.module';
 import { SessionsModule } from './sessions/sessions.module';
 import { JwtStrategyModule } from './jwt-strategy/jwt-strategy.module';
 import { PostgresModule } from './databases/postgres.module';
-import * as Joi from 'joi';
+import Joi from 'joi';
 import { ConfigModule } from '@nestjs/config';
 import { OrganizationModule } from './organization/organization.module';
 import { ViewModule } from './view/view.module';

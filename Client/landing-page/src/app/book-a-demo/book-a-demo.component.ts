@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { DynamicFormComponent } from "../components/dynamic-form/dynamic-form.component";
 import { FormFieldConfig } from '../components/dynamic-form/dynamic-form.interface';
 import { APP_CONSTANTS } from '../../app.constants';
@@ -89,6 +89,7 @@ const formConfig: FormFieldConfig[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-book-a-demo',
   standalone: true,
   imports: [DynamicFormComponent,SafeHtmlPipe],

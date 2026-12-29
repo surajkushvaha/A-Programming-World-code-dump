@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Main } from './layout/main/main';
 import { environment } from '../environments/environment';
@@ -8,6 +8,7 @@ import { WorkflowCrud } from './services/workflow-crud';
 import { AppCrud } from './services/app-crud';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule, Main],

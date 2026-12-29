@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, ViewChild, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { SidebarHomeComponent } from "../../components/sidebar/sidebar-home/sidebar-home.component";
 import { SidebarRecordingsComponent } from "../../components/sidebar/sidebar-recordings/sidebar-recordings.component";
 import { SidebarSettingsComponent } from "../../components/sidebar/sidebar-settings/sidebar-settings.component";
 import { SidebarThemesComponent } from "../../components/sidebar/sidebar-themes/sidebar-themes.component";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar',
   standalone: true,
   imports: [

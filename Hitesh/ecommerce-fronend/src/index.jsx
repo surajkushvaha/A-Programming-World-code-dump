@@ -1,6 +1,5 @@
 import React from 'react';
-import reportWebVitals from './reportWebVitals';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router';
 import ReactDOM from 'react-dom/client';
 
 // custom imports
@@ -41,4 +40,3 @@ root.render(
   </BrowserRouter>
 );
 
-reportWebVitals();

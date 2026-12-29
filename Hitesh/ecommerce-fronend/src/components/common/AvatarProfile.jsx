@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { TieredMenu } from "primereact/tieredmenu";
 import { Avatar } from "primereact/avatar";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { API_CONSTANTS } from "../../constants/apiurl";
 import { allApiWithHeaderToken } from "../../api/api";
 import { Toast } from "primereact/toast";

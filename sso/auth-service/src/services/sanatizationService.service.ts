@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import * as DOMPurify from 'dompurify';
+import DOMPurify from 'dompurify';
 import { JSDOM } from 'jsdom';
 
 @Injectable()

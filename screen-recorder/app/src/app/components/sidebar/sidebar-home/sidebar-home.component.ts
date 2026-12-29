@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, ViewChild, viewChild } from '@angular/core';
+import { Component, ViewChild, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MediaHandlerService } from '../../../services/media-handler.service';
 import { APP_CONSTANT } from '../../../constants/app.constant';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar-home',
   standalone: true,
   imports: [CommonModule, FormsModule],

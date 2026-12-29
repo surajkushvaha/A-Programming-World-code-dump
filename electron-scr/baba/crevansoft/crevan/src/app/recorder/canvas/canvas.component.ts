@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CanvasSizeEnum, RenderCanvas } from '../../core/classes/render-canvas';
 
 interface CanvasOption {
@@ -9,6 +9,7 @@ interface CanvasOption {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-canvas',
   standalone: false,
   templateUrl: './canvas.component.html',

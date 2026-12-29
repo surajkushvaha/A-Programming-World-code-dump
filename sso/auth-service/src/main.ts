@@ -3,18 +3,18 @@ import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
-import * as session from 'express-session';
+import session from 'express-session';
 import helmet from 'helmet';
 import { getAllowedOriginsFromDb } from './getAllowedOriginsFromDb';
 import { flashMiddleware } from './middleware/flash.middleware';
 import { randomUUID } from 'crypto';
 import { ConfigService } from '@nestjs/config';
 import * as redis from 'redis';
-import * as cookieParser from 'cookie-parser';
+import cookieParser from 'cookie-parser';
 import { RedisStore } from 'connect-redis';
-import * as passport from 'passport';
+import passport from 'passport';
 import rateLimit from 'express-rate-limit';
-import * as csurf from 'csurf';
+import csurf from 'csurf';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>( AppModule );

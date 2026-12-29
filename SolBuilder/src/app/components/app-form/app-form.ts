@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, viewChild, signal, effect } from '@angular/core';
+import { Component, ElementRef, inject, viewChild, signal, effect, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AppInstance } from '../../utility/store.interface';
@@ -40,6 +40,7 @@ import bash from 'highlight.js/lib/languages/bash';
 
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-app-form',
   standalone: true,
   imports: [ReactiveFormsModule, MatIcon],
