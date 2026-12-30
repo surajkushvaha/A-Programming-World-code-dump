@@ -7,8 +7,7 @@ import {
   QueryList,
   ViewChildren,
   Renderer2,
-  OnDestroy,
-} from '@angular/core';
+  OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { AccessibilityService } from '../../services/accessibility.service';
 import { HandleupdownkeyDirective } from '../../directive/handleupdownkey.directive';
 
@@ -23,6 +22,7 @@ export interface ContextmenuOptions {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-contextmenu',
   imports: [CommonModule, HandleupdownkeyDirective],
   templateUrl: './contextmenu.component.html',

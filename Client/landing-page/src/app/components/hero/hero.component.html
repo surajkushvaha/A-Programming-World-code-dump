@@ -13,9 +13,9 @@
                     class="px-8 py-3 text-lg font-semibold border rounded dark:border-[var(--primary-color)] dark:text-[var(--primary-color)]">{{hero.btnSecondaryName}}</a>
             </div>
         </div>
-        <div *ngIf="hero.showImage" class="flex items-center justify-center p-6 mt-8 lg:mt-0 h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128">
+        <div *ngIf="hero.showImage" class="flex items-center justify-center p-6 mt-8 lg:mt-0 h-72 sm:h-80 lg:h-96">
             <img [src]="hero.image" [alt]="hero.imageAlt"
-                class="object-contain h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128">
+                class="object-contain h-72 sm:h-80 lg:h-96">
         </div>
     </div>
 </section>

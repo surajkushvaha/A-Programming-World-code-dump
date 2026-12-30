@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es5", // Works in older browsers (ES6+ if you prefer)
+    "target": "es2017", // TypeScript 7 no longer emits ES5
     "module": "esnext", // Rollup handles bundling, so keep as ESNext
     "declaration": true, // Generates .d.ts files for consumers
     "declarationDir": "./dist/types", // Optional: keeps .d.ts files organized
+    "rootDir": "./src",
     "outDir": "./dist", // Compiled JS goes here
-    "moduleResolution": "node", // Resolves node_modules correctly
+    "moduleResolution": "bundler", // Resolves node_modules correctly
     "esModuleInterop": true, // Enables default imports from CommonJS
     "forceConsistentCasingInFileNames": true,
     "strict": true, // All strict checks enabled

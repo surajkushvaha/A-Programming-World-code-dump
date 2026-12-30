@@ -12,7 +12,7 @@ import { API_CONSTANTS } from "../constants/apiurl";
 import * as yup from "yup";
 import { useFormik } from "formik";
 import { Toast } from "primereact/toast";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 const data = {

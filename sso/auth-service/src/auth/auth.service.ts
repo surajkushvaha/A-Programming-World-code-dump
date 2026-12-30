@@ -1,14 +1,14 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { CheckUserEmailDTO, LoginDTO, SignupDTO } from './auth.dto';
-import { ResponseDTO } from 'src/constants/common.interface';
-import { UsersService } from 'src/users/users.service';
+import { ResponseDTO } from '../constants/common.interface';
+import { UsersService } from '../users/users.service';
 import { Request, Response } from 'express';
-import { SanitizationService } from 'src/services/sanatizationService.service';
+import { SanitizationService } from '../services/sanatizationService.service';
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from 'src/entity/user.entity';
+import { User } from '../entity/user.entity';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {

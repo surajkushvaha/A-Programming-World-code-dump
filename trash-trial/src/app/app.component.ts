@@ -1,6 +1,8 @@
-import { Component, ViewChild, viewChild } from '@angular/core';
+import { Component, ViewChild, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import WebViewer from '@pdftron/webviewer';
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'

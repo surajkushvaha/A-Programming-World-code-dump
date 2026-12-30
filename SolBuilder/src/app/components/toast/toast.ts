@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, Inject, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, Inject, signal, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { ToastRef } from './toast.ref';
 import { defaultToastConfig, TOAST_CONFIG_TOKEN, ToastConfig, ToastData } from './toast.config';
 import { ToastAnimationState } from './toast.animation';
@@ -8,6 +8,7 @@ import { animate, AnimationEvent, state, style, transition, trigger } from '@ang
 import { NgClass } from '@angular/common';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-toast',
   imports: [MatIcon, NgClass],
   templateUrl: './toast.html',

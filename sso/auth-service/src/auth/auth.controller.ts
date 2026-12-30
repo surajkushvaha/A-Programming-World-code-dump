@@ -5,9 +5,9 @@ import { AuthService } from './auth.service';
 import { CheckUserEmailDTO, LoginDTO, SignupDTO } from './auth.dto';
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { Request, Response } from 'express';
-import * as DOMPurify from 'dompurify';
+import DOMPurify from 'dompurify';
 import { JSDOM } from 'jsdom';
-import { SanitizationService } from 'src/services/sanatizationService.service';
+import { SanitizationService } from '../services/sanatizationService.service';
 import { AuthGuard } from '@nestjs/passport';
 
 @Controller('api/auth')

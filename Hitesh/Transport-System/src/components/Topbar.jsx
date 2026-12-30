@@ -1,7 +1,7 @@
 import InputTextComponent from "@common/InputTextComponent";
 import AvatarProfile from "@common/AvatarProfile";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const Topbar = () => {
   const { t } = useTranslation("msg");

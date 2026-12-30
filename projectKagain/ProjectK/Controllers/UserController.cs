@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.OpenApi.Any;
 using ProjectK.Models;
 using Microsoft.EntityFrameworkCore.Query.Internal;
 using ProjectK.Helpers;

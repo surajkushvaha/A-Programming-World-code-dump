@@ -10,13 +10,13 @@ export class HandleupdownkeyDirective {
   constructor(private readonly accessibilityService: AccessibilityService) { }
 
   @HostListener('keydown.ArrowUp', ['$event'])
-  handleUpKey(event: KeyboardEvent) {
+  handleUpKey(event: Event) {
     event.preventDefault();
     this.accessibilityService.handleUPDOWNArrowKey(event.target as HTMLElement, 'up');
   }
 
   @HostListener('keydown.ArrowDown', ['$event'])
-  handleDownKey(event: KeyboardEvent) {
+  handleDownKey(event: Event) {
     event.preventDefault();
     this.accessibilityService.handleUPDOWNArrowKey(event.target as HTMLElement, 'down');
   }

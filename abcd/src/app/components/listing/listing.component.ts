@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { HandleupdownkeyDirective } from '../../directive/handleupdownkey.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-listing',
   imports: [CommonModule, HandleupdownkeyDirective],
   templateUrl: './listing.component.html',

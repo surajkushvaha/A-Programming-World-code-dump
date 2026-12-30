@@ -1,7 +1,7 @@
 import { Controller, Get, Render, Req, Res, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { Request, Response } from 'express';
-import { SanitizationService } from 'src/services/sanatizationService.service';
+import { SanitizationService } from '../services/sanatizationService.service';
 
 @Controller('')
 export class ViewController {

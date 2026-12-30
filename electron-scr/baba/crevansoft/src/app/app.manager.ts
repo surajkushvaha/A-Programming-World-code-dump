@@ -1,6 +1,7 @@
 import { app, BrowserWindow, screen, session } from "electron";
 import { sharedService } from "./shared.service";
 import path from 'path';
+import { pathToFileURL } from 'node:url';
 import { eventInitializer } from "./ipc.handler";
 import electronReloader from "electron-reloader";
 export const init = () => {
@@ -101,7 +102,8 @@ const createWindow = () => {
     if (serve) {
         // debug();
         console.log('electron-reloader');
-        electronReloader(module);
+        // electron-reloader 2 expects the import.meta of an ES module; only its url is read.
+        electronReloader({ url: pathToFileURL(__filename).href } as ImportMeta);
         win.loadURL('http://localhost:4200');
     } else {
         // Path when running electron executable

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { OverlayDirective } from '../../directive/overlay.directive';
 import { SidebarComponent } from '../../components/sidebar/sidebar.component';
 import { TooltipComponent } from '../../components/tooltip/tooltip.component';
@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { ListingComponent } from '../../components/listing/listing.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-home',
   imports: [OverlayDirective, CommonModule, ListingComponent],
   templateUrl: './home.component.html',

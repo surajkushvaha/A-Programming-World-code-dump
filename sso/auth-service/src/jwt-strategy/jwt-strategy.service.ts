@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Strategy, ExtractJwt } from 'passport-jwt';
-import { User } from 'src/entity/user.entity';
+import { User } from '../entity/user.entity';
 import { Repository } from 'typeorm';
 
 interface JwtPayload {

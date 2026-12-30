@@ -1,6 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDragPlaceholder, CdkDragPreview, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, InputSignal, TemplateRef } from '@angular/core';
+import { Component, input, InputSignal, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 export type ColumnType = 'template' | 'string';
 
 export interface TableHeaderInstance {
@@ -24,6 +24,7 @@ export interface TableConfig {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-table',
   imports: [CdkDrag, CdkDropList, NgTemplateOutlet],
   templateUrl: './table.html',

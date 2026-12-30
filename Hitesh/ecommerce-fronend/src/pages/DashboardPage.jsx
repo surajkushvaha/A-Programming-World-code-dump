@@ -4,7 +4,7 @@ import Loading from "@common/Loading";
 
 // utils
 import { Suspense, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 import { useTranslation } from "react-i18next";
 
 const DashboardPage = () => {

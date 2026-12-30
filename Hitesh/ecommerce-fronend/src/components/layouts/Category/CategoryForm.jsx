@@ -6,7 +6,7 @@ import { allApiWithHeaderToken } from "@api/api";
 // external libraries
 import * as yup from "yup";
 import { useFormik } from "formik";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { Toast } from "primereact/toast";

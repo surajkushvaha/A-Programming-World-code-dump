@@ -4,7 +4,7 @@ import Stats from "@components/Report/Stats";
 import ReportList from "@components/Report/ReportList";
 
 // utils
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 
 const DashboardPage = () => {
   return (

@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { APP_CONSTANT } from '../../../constants/app.constant';
 import { CommonModule } from '@angular/common';
 import { GlobalService } from '../../../services/global.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar-themes',
   standalone: true,
   imports: [CommonModule],

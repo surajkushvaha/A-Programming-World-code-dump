@@ -1,11 +1,12 @@
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { APP_CONSTANTS } from '../../../app.constants';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-footer',
   standalone: true,
   imports: [CommonModule, MatIconModule, HttpClientModule],

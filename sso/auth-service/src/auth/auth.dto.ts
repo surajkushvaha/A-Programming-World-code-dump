@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsAlpha, IsAlphanumeric, IsEmail, IsNotEmpty, IsStrongPassword } from "class-validator";
-import { passwordOptions } from "src/constants/constants";
+import { passwordOptions } from "../constants/constants";
 
 export class LoginDTO {
     @ApiProperty()

@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -11,7 +11,7 @@ import { RecorderModule } from './recorder/recorder.module';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeng/themes/aura';
+import Aura from '@primeuix/themes/aura';
 
 @NgModule({
   declarations: [
@@ -26,6 +26,7 @@ import Aura from '@primeng/themes/aura';
     RecorderModule
   ],
   providers: [
+    provideZoneChangeDetection(),
     WindowServiceService, 
     ElectronService, 
     MediaServiceService,

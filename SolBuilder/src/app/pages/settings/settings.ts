@@ -1,9 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TauriStoreService } from '../../services/tauri-store';
 import { AIService } from '../../services/ai';
 import { ToastService } from '../../services/toast';
 import { MatIcon } from '@angular/material/icon';
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-settings',
   templateUrl: './settings.html',
   styleUrl: './settings.scss',

@@ -5,7 +5,7 @@ import Loading from '@common/Loading';
 
 // utils
 import { lazy, Suspense } from "react";
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import 'remixicon/fonts/remixicon.css';
 import "primereact/resources/themes/lara-light-cyan/theme.css";
 

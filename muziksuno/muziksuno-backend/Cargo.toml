@@ -10,11 +10,11 @@ serde = { version = "1.0", features = ["derive"] }
 env_logger = "0.11"
 log = "0.4"
 futures = "0.3"
-utoipa = { path = "../../utoipa", features = ["actix_extras"] }
-utoipa-swagger-ui = { path = "../../utoipa-swagger-ui", features = [
+utoipa = { version = "6", features = ["actix_extras"] }
+utoipa-swagger-ui = { version = "10", features = [
     "actix-web",
 ] }
-utoipa-redoc = { path = "../../utoipa-redoc", features = ["actix-web"] }
-utoipa-rapidoc = { path = "../../utoipa-rapidoc", features = ["actix-web"] }
-utoipa-scalar = { path = "../../utoipa-scalar", features = ["actix-web"] }
-utoipa-actix-web = { path = "../../utoipa-actix-web" }
+utoipa-redoc = { version = "7", features = ["actix-web"] }
+utoipa-rapidoc = { version = "7", features = ["actix-web"] }
+utoipa-scalar = { version = "0.4", features = ["actix-web"] }
+utoipa-actix-web = { version = "0.2" }

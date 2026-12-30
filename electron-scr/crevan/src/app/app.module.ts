@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -22,7 +22,8 @@ import { TranslateModule } from '@ngx-translate/core';
     FormsModule, TranslateModule.forChild(),
 
   ],
-  providers: [WindowServiceService, ElectronService, MediaServiceService],
+  providers: [
+    provideZoneChangeDetection(),WindowServiceService, ElectronService, MediaServiceService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
